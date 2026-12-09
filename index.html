@@ -157,6 +157,13 @@ textarea{min-height:80px;resize:vertical}
 .lbl{font:700 11.5px var(--body);text-transform:uppercase;letter-spacing:.08em;color:var(--muted);margin:14px 0 2px}
 .lbl+.subcats{margin-top:6px}
 .sub .n{font:600 11px var(--mono);color:var(--muted);margin-left:4px}
+.states .sub{border-style:dashed}
+.states .sub[aria-pressed="true"]{border-style:solid}
+.states+.subcats{padding-top:8px;border-top:1px solid var(--line)}
+.soon>summary{cursor:pointer;list-style:none}
+.soon>summary::-webkit-details-marker{display:none}
+.soon>summary::after{content:" +";font-weight:700}
+.soon[open]>summary::after{content:" \2212"}
 .sub[aria-pressed="true"] .n{color:var(--bg);opacity:.75}
 .towns{margin-top:4px}
 .towns .tw{flex:none;display:flex;align-items:center;gap:6px;border:1px solid var(--line);background:var(--surface);border-radius:999px;padding:7px 12px;font:600 13.5px var(--body);cursor:pointer;white-space:nowrap}
@@ -259,13 +266,13 @@ textarea{min-height:80px;resize:vertical}
       </button>
     </div>
     <div id="zipBox" class="locpanel" hidden>
-      <div class="lbl" style="margin-top:0">Your city</div><div class="subcats" id="cityChips" role="group" aria-label="City"></div>
+      <div class="lbl" style="margin-top:0">Your city</div><div class="subcats states" id="stateTabs" role="group" aria-label="State"></div><div class="subcats" id="cityChips" role="group" aria-label="City"></div>
       <form class="zipdlg" id="zipForm" style="margin-top:12px"><input id="zip" type="text" inputmode="numeric" maxlength="5" placeholder="ZIP code" aria-label="ZIP code"><button class="btn" type="submit">Go</button><button class="btn ghost" type="button" id="geoBtn">Use my location</button></form>
       <div id="zipNote"></div>
       <div class="subcats" id="nearbyRow" style="margin-top:12px"></div>
       <div class="lbl" id="areaLbl">Areas</div><div class="subcats" id="areas" role="group" aria-label="Areas"></div>
       <div class="lbl" id="radLbl">Distance</div><div class="subcats" id="radii" role="group" aria-label="Distance"></div>
-      <div class="lbl">Coming soon</div><div class="subcats" id="soonChips"></div>
+      <details class="soon"><summary class="lbl" id="soonLbl">Coming soon</summary><div class="subcats" id="soonChips"></div></details>
       <div class="row" style="margin-top:14px"><button class="sub" type="button" id="locClear">Show the whole area</button><button class="btn" type="button" id="locDone" style="margin-left:auto;padding:9px 18px;font-size:14px">Done</button></div>
     </div>
     <label class="searchbox" for="q">
@@ -377,7 +384,7 @@ textarea{min-height:80px;resize:vertical}
   <button class="btn" id="wGeo" type="button" style="width:100%">Use my location</button>
   <form class="zipdlg" id="wZipForm"><input id="wZip" type="text" inputmode="numeric" maxlength="5" placeholder="Or enter your ZIP code" aria-label="ZIP code"><button class="btn ghost" type="submit">Go</button></form>
   <div id="wNote"></div>
-  <div class="lbl">Or pick a city</div><div class="subcats" id="wCities"></div>
+  <div class="lbl">Or pick a city</div><div class="subcats states" id="wStates" role="group" aria-label="State"></div><div class="subcats" id="wCities"></div>
   <p class="wfoot">Paseos is opening city by city. Not in your city yet? Enter your ZIP and we'll tell you when it arrives.</p>
   <p class="wfoot">Event details come from venues and organizers and can change. Confirm before you go. By using Paseos you agree to the <a href="terms.html">Terms</a>.</p>
 </div></div>
@@ -533,9 +540,22 @@ function renderTownRail(){
  $("townRail").innerHTML=`<button class="tw" type="button" data-openloc aria-pressed="${locActive()}">${PIN}${esc(locLabel())}</button>`+
   sel.concat(rest).map(n=>`<button class="tw" type="button" data-town="${esc(n)}" aria-pressed="${sel.includes(n)}">${esc(n)} <span class="n">${TOWNS[n]?.n||0}</span></button>`).join("");
  $("locTxt").textContent=locLabel()}
+const STATE_NAMES={AL:"Alabama",FL:"Florida",GA:"Georgia",IL:"Illinois",IN:"Indiana",KY:"Kentucky",MI:"Michigan",MS:"Mississippi",NC:"North Carolina",OH:"Ohio",SC:"South Carolina",TN:"Tennessee",TX:"Texas",VA:"Virginia"};
+let PICK_STATE=null;
+/* city picker: one row of states, then only the chosen state's cities, nearest first when we know where you are */
+function renderPicker(tabsId,chipsId,showSel){
+ const live=liveCities(),dist=c=>HOME?mi(HOME,cpt(c)):0;
+ const counts={};live.forEach(c=>counts[c.state]=(counts[c.state]||0)+1);
+ const cur=cityById(st.city);
+ let near=null;if(HOME)live.forEach(c=>{if(!near||dist(c)<dist(near))near=c});
+ const states=Object.keys(counts).sort((a,b)=>(cur&&a===cur.state?-1:0)-(cur&&b===cur.state?-1:0)||(near&&a===near.state?-1:0)-(near&&b===near.state?-1:0)||(a==="TN"?-1:0)-(b==="TN"?-1:0)||counts[b]-counts[a]||a.localeCompare(b));
+ if(!PICK_STATE||!counts[PICK_STATE])PICK_STATE=(cur&&cur.state)||(near&&near.state)||states[0];
+ $(tabsId).hidden=states.length<2;
+ $(tabsId).innerHTML=states.map(s=>`<button class="sub" type="button" data-state="${esc(s)}" aria-pressed="${s===PICK_STATE}">${esc(STATE_NAMES[s]||s)}<span class="n">${counts[s]}</span></button>`).join("");
+ const list=live.filter(c=>c.state===PICK_STATE).sort((a,b)=>HOME?dist(a)-dist(b):(a.short||a.name).localeCompare(b.short||b.name));
+ $(chipsId).innerHTML=list.map(c=>`<button class="sub citybtn" type="button" data-city="${esc(c.id)}" aria-pressed="${showSel&&st.city===c.id}" title="${esc(c.name)}">${esc(c.short||c.name)}${HOME?` <span class="n">${fmtMi(dist(c))}</span>`:""}</button>`).join("")}
 function renderLocPanel(){
- const here=HOME?(c=>` <span class="n">${fmtMi(mi(HOME,cpt(c)))}</span>`):(()=>"");
- $("cityChips").innerHTML=liveCities().map(c=>`<button class="sub citybtn" type="button" data-city="${esc(c.id)}" aria-pressed="${st.city===c.id}">${esc(c.name)}${here(c)}</button>`).join("");
+ renderPicker("stateTabs","cityChips",true);
  const nb=st.city?nearbyOf(st.city):[];
  $("nearbyRow").innerHTML=nb.length?`<button class="sub" type="button" data-nearby aria-pressed="${st.nearby}">${st.nearby?"✓ ":""}Include nearby: ${esc(nb.map(x=>x.short).join(", "))}</button>`:"";
  const ids=scopeIds();
@@ -548,7 +568,8 @@ function renderLocPanel(){
  $("radLbl").textContent=onlyCenter?"Within":"Also show nearby";
  $("radii").innerHTML=opts.map(([v,l])=>`<button class="sub" type="button" data-rad="${v}" aria-pressed="${r===v}">${l}</button>`).join("");
  $("radii").hidden=$("radLbl").hidden=!locActive();
- $("soonChips").innerHTML=soonCities().map(c=>`<button class="sub" type="button" data-notify="${esc(c.name+", "+c.state)}" data-zip="">${esc(c.name)}, ${esc(c.state)}</button>`).join("");
+ const soon=soonCities();$("soonLbl").textContent=`Coming soon (${soon.length})`;$("soonLbl").parentElement.hidden=!soon.length;
+ $("soonChips").innerHTML=soon.map(c=>`<button class="sub" type="button" data-notify="${esc(c.name+", "+c.state)}" data-zip="">${esc(c.short||c.name)}, ${esc(c.state)}</button>`).join("");
  if(!$("zipNote").dataset.keep)$("zipNote").innerHTML=st.loc.center?`<div class="note">Center: <b>${esc(st.loc.center.label)}</b> <button class="sub" type="button" id="clrCenter" style="margin-left:6px">Remove</button></div>`:"";
  const cc=$("clrCenter");if(cc)cc.onclick=()=>{st.loc.center=null;persist();renderAll()}}
 
@@ -733,6 +754,7 @@ document.addEventListener("click",ev=>{
  const vn=ev.target.closest("[data-venue]");if(vn){st.venue=vn.dataset.venue;st.cat="all";st.when="all";closeSheet();go("discover");renderAll();window.scrollTo({top:0});return}
  const card=ev.target.closest("[data-id]");if(card){openSheet(card.dataset.id);return}
  if(ev.target.closest("[data-openloc]")){openLoc(true);return}
+ const sx=ev.target.closest("[data-state]");if(sx){PICK_STATE=sx.dataset.state;if(!$("welcome").hidden)renderPicker("wStates","wCities",false);else renderPicker("stateTabs","cityChips",true);return}
  const cy=ev.target.closest("[data-city]");if(cy){setCity(cy.dataset.city);openLoc(false);go("discover");return}
  const nt=ev.target.closest("[data-notify]");if(nt){notifyMe(nt.dataset.notify,nt.dataset.zip);return}
  if(ev.target.closest("[data-nearby]")){st.nearby=!st.nearby;st.loc.towns=[];FIT=true;persist();ensureDocs();merge();renderLocPanel();return}
@@ -776,7 +798,7 @@ $("geoBtn").onclick=()=>geoFind($("geoBtn"),"p");
 $("wGeo").onclick=()=>geoFind($("wGeo"),"w");
 function setCity(id){if(!cityById(id))return;const changed=st.city!==id;st.city=id;if(changed){st.loc={towns:[],center:null,r:0};st.venue=null;st.mapSel=null;FIT=true}
  $("welcome").hidden=true;persist();ensureDocs();if(!merge()){FEED=null;$("feed").innerHTML=`<div class="feed" style="margin-top:14px"><div class="sk"></div><div class="sk"></div><div class="sk"></div></div>`;renderLocPanel();renderTownRail()}}
-function showWelcome(){$("wCities").innerHTML=liveCities().map(c=>`<button class="sub" type="button" data-city="${esc(c.id)}">${esc(c.name)}, ${esc(c.state)}</button>`).join("");$("welcome").hidden=false}
+function showWelcome(){renderPicker("wStates","wCities",false);$("welcome").hidden=false}
 async function notifyMe(label,zip){
  if(SRC.db){try{await SRC.db.collection("waitlist").add({place:label,zip:zip||"",nearest:st.city||"",at:new Date().toISOString()});alert(`You're on the list for ${label}. We'll let you know when Paseos arrives.`);return}catch(e){}}
  location.href="mailto:"+CONTACT+"?subject="+encodeURIComponent("Bring Paseos to "+label)+"&body="+encodeURIComponent(`Please let me know when Paseos launches in ${label}${zip?" ("+zip+")":""}.`)}
