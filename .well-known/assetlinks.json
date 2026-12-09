@@ -1,1 +1,8 @@
-[]
+[{
+      "relation": ["delegate_permission/common.handle_all_urls"],
+      "target": {
+        "namespace": "android_app",
+        "package_name": "life.paseos.app",
+        "sha256_cert_fingerprints": ["B8:B6:38:9C:DF:E7:BF:B5:C2:93:56:DA:B0:A1:3A:F9:74:A7:F9:CB:31:BD:5B:BF:E0:E9:B0:12:8F:D3:2D:8D"]
+      }
+    }]
