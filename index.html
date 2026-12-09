@@ -847,7 +847,7 @@ if("serviceWorker" in navigator&&location.protocol==="https:")navigator.serviceW
 </div>
 <script>
 (function(){
- var GA_ID="";/* Google Analytics measurement ID, e.g. G-XXXXXXXXXX */
+ var GA_ID="G-Y4TB22RXP6";/* Google Analytics measurement ID, e.g. G-XXXXXXXXXX */
  var K="ps-consent";function get(){try{return localStorage.getItem(K)}catch(e){return null}}function set(v){try{localStorage.setItem(K,v)}catch(e){}}
  function load(){if(!GA_ID||window.__ga)return;window.__ga=1;var s=document.createElement("script");s.async=1;s.src="https://www.googletagmanager.com/gtag/js?id="+GA_ID;document.head.appendChild(s);
   window.dataLayer=window.dataLayer||[];window.gtag=function(){dataLayer.push(arguments)};gtag("js",new Date());gtag("config",GA_ID,{anonymize_ip:true})}
