@@ -32,5 +32,35 @@
    "type": "image/png",
    "purpose": "maskable"
   }
+ ],
+ "screenshots": [
+  {
+   "src": "screenshots/pick-a-city.png",
+   "sizes": "1080x1920",
+   "type": "image/png",
+   "form_factor": "narrow",
+   "label": "Pick your city"
+  },
+  {
+   "src": "screenshots/discover.png",
+   "sizes": "1080x1920",
+   "type": "image/png",
+   "form_factor": "narrow",
+   "label": "Discover what's on"
+  },
+  {
+   "src": "screenshots/calendar.png",
+   "sizes": "1080x1920",
+   "type": "image/png",
+   "form_factor": "narrow",
+   "label": "Plan by month"
+  },
+  {
+   "src": "screenshots/comedy.png",
+   "sizes": "1080x1920",
+   "type": "image/png",
+   "form_factor": "narrow",
+   "label": "Find comedy nights"
+  }
  ]
 }
