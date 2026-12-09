@@ -23,21 +23,18 @@
 		Referrer-Policy "strict-origin-when-cross-origin"
 		Content-Security-Policy "default-src 'self'; img-src 'self' data: https: *; style-src 'self' 'unsafe-inline' https: *; script-src 'self' 'unsafe-inline' https: *; font-src 'self' data: https: *; connect-src 'self' https: *; media-src 'self' https: *; object-src 'none'; frame-src 'self' https: *;"
 		-Server
+		X-Paseos-Config "custom"
 	}
 
 	root * {{.StaticFileRoot}}
 
 	# Android app link verification (Google Play app)
-	@assetlinks path /.well-known/assetlinks.json
-	handle @assetlinks {
-		header Content-Type application/json
-		rewrite * /assetlinks.json
-		file_server
-	}
+	rewrite /.well-known/assetlinks.json /assetlinks.json
 
 	file_server {
 		hide .git
 		hide .env*
+		hide Caddyfile.template
 	}
 
 	encode {
