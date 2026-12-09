@@ -1,5 +1,5 @@
 <!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
-<title>Paseos Public Preview</title>
+<link rel="manifest" href="manifest.json"><link rel="apple-touch-icon" href="apple-touch-icon.png"><meta name="theme-color" content="#4E7770"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Paseos"><title>Paseos: what's happening near you</title><meta name="description" content="Concerts, comedy, games, markets and festivals near you, checked every morning and a full year ahead.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500..800&family=DM+Sans:wght@400;500;600;700&family=DM+Mono:wght@500&display=swap">
 
@@ -322,12 +322,14 @@ textarea{min-height:80px;resize:vertical}
 
   <main id="view-vendors" hidden>
     <section class="panel">
-      <h3>Selling food at an event?</h3>
-      <p>Food trucks and stands post where they'll be and what's on the menu. Shoppers see it on the event. Tap below to send us your details by email. Listing fee is $20 per event once payments go live.</p>
+      <h3>Promote your business on Paseos</h3>
+      <p>Venues, breweries, wineries, shops, event organizers and local businesses can feature an event, add a business profile or sponsor a city. <a href="advertise.html">See options and pricing</a>.</p>
+      <h3 style="margin-top:14px">Selling at an event?</h3>
+      <p>Food trucks, vendors and booths can post where they'll be and what they're offering. Shoppers see it on the event. Tap below to send us your details by email.</p>
       <form id="vendorForm">
         <label for="vName">Business name<input id="vName" type="text" required maxlength="80"></label>
         <label for="vEvent">Event<select id="vEvent"></select></label>
-        <label for="vMenu">What you're serving<textarea id="vMenu" maxlength="400" placeholder="Example: smoked brisket tacos, elote, sweet tea"></textarea></label>
+        <label for="vMenu">What you're offering<textarea id="vMenu" maxlength="400" placeholder="Example: smoked brisket tacos, elote, sweet tea"></textarea></label>
         <button class="btn" type="submit" id="vSubmit">Email us to get listed</button>
         <div id="vMsg" class="msg" hidden></div>
       </form>
@@ -354,6 +356,11 @@ textarea{min-height:80px;resize:vertical}
     <section class="panel">
       <h3>Sources checked</h3>
       <ul class="src" id="srcList"></ul>
+    </section>
+    <section class="panel">
+      <h3>Advertise on Paseos</h3>
+      <p>Feature an event, add your business, or sponsor a city or category. <a href="advertise.html">See options and pricing</a>.</p>
+      <p style="font-size:13px;color:var(--muted)"><a href="privacy.html">Privacy Policy</a> · <a href="terms.html">Terms and Advertising Terms</a> · <a href="mailto:hello@paseos.life">hello@paseos.life</a> · <a href="#" id="cookieSettings">Cookie settings</a></p>
     </section>
     <section class="panel">
       <h3>Coming next</h3>
@@ -543,12 +550,20 @@ function renderLocPanel(){
  if(!$("zipNote").dataset.keep)$("zipNote").innerHTML=st.loc.center?`<div class="note">Center: <b>${esc(st.loc.center.label)}</b> <button class="sub" type="button" id="clrCenter" style="margin-left:6px">Remove</button></div>`:"";
  const cc=$("clrCenter");if(cc)cc.onclick=()=>{st.loc.center=null;persist();renderAll()}}
 
+
+let FEAT={ids:new Set(),venues:new Set()};
+fetch("data/featured.json",{cache:"no-cache"}).then(r=>r.ok?r.json():null).then(j=>{if(!j)return;const t=today();
+ (j.events||[]).forEach(x=>{if(x&&x.id&&(!x.until||x.until>=t))FEAT.ids.add(x.id)});
+ (j.venues||[]).forEach(x=>{if(x&&x.name&&(!x.until||x.until>=t))FEAT.venues.add(x.name)});
+ try{if(FEED)renderAll()}catch(e){}}).catch(()=>{});
+function isFeat(e){return !!e&&(FEAT.ids.has(e.raw||e.id)||FEAT.ids.has(e.id)||FEAT.venues.has(e.v))}
+function featFirst(a){return a.filter(isFeat).concat(a.filter(e=>!isFeat(e)))}
 function renderFeat(){
  const days=windowDays(),now=new Date(),nowMin=now.getHours()*60+now.getMinutes();
- const pool=sortEv((FEED.events||[]).filter(e=>inLoc(e)&&days.length&&e.d>=days[0]&&!/League/.test(e.n))).filter(e=>e.d>today()||tmin(e.t)>=nowMin-60);
+ const pool=featFirst(sortEv((FEED.events||[]).filter(e=>inLoc(e)&&days.length&&e.d>=days[0]&&!/League/.test(e.n))).filter(e=>e.d>today()||tmin(e.t)>=nowMin-60));
  const pick=[];const seenV=new Set();for(const e of pool){if(pick.length>=8)break;if(seenV.has(e.v+e.d))continue;seenV.add(e.v+e.d);pick.push(e)}
  $("featCount").textContent=pick.length?`${pick.length} picks`:"";
- $("feat").innerHTML=pick.map(e=>`<button class="feat" type="button" data-id="${esc(e.id)}" style="background:${grad(e.c)}"><span class="pill">${esc(CATS.find(c=>c[0]===e.c)?.[1])}</span><span class="when">${e.d===today()?"Today":wk(e.d)+" "+shortD(e.d)} · ${esc(e.t)}</span><span class="nm">${esc(e.n)}</span><span class="vn">${esc(e.v)}${e.town&&!e.v.includes(e.town)?" · "+esc(e.town):""}</span></button>`).join("")||`<div class="empty" style="flex:1">Nothing coming up in ${esc(locLabel())}. Try a wider distance.</div>`}
+ $("feat").innerHTML=pick.map(e=>`<button class="feat" type="button" data-id="${esc(e.id)}" style="background:${grad(e.c)}"><span class="pill">${isFeat(e)?"Featured · ":""}${esc(CATS.find(c=>c[0]===e.c)?.[1])}</span><span class="when">${e.d===today()?"Today":wk(e.d)+" "+shortD(e.d)} · ${esc(e.t)}</span><span class="nm">${esc(e.n)}</span><span class="vn">${esc(e.v)}${e.town&&!e.v.includes(e.town)?" · "+esc(e.town):""}</span></button>`).join("")||`<div class="empty" style="flex:1">Nothing coming up in ${esc(locLabel())}. Try a wider distance.</div>`}
 const WHENS=[["tonight","Tonight"],["tomorrow","Tomorrow"],["weekend","Weekend"],["two","2 weeks"],["all","12 months"]];
 function renderWhen(){
  const b=base();
@@ -768,13 +783,13 @@ function go(v){if(st.view==="saved"&&v!=="saved"){markFavSeen();renderSaved();re
 
 /* live data: registry first, then only the feeds for your city and its neighbors */
 let VEND={};
-const CONTACT="leadership@chefology.com";
+const CONTACT="hello@paseos.life";
 function merge(){
  const ids=scopeIds();if(!ids.length)return false;
  const nk=x=>String(x||"").toLowerCase().replace(/[^a-z0-9]/g,"");
  const daily=[],ahead=[],docs=[];
  ids.forEach(id=>(cityById(id).docs||[]).forEach(d=>{const doc=DOCS[d.id];if(!doc)return;docs.push(doc);
-  const evs=(doc.events||[]).map(e=>({...e,co:id,id:(d.prefix||"")+e.id}));(d.kind==="ahead"?ahead:daily).push(...evs)}));
+  const evs=(doc.events||[]).map(e=>({...e,co:id,raw:e.id,id:(d.prefix||"")+e.id}));(d.kind==="ahead"?ahead:daily).push(...evs)}));
  if(!docs.length)return false;
  const seen=new Set(daily.map(e=>nk(e.v).slice(0,12)+"|"+nk(e.n).slice(0,20)+"|"+e.d));
  const runs=daily.filter(e=>e.end).map(e=>({k:nk(e.v).slice(0,12)+"|"+nk(e.n).slice(0,20),end:e.end}));
@@ -825,4 +840,22 @@ if("serviceWorker" in navigator&&location.protocol==="https:")navigator.serviceW
 </script>
 
 
+
+<div id="ck" hidden style="position:fixed;left:12px;right:12px;bottom:84px;z-index:60;max-width:560px;margin:0 auto;background:var(--raise);color:var(--ink);border:1px solid var(--line);border-radius:14px;box-shadow:var(--shadow);padding:12px 14px;font:14px var(--body)">
+ Paseos uses Google Analytics to count visits and see which features people use. <a href="privacy.html">Privacy Policy</a>
+ <div style="display:flex;gap:8px;margin-top:10px"><button class="btn" type="button" id="ckYes" style="flex:1">OK</button><button class="sub" type="button" id="ckNo" style="flex:1">No thanks</button></div>
+</div>
+<script>
+(function(){
+ var GA_ID="";/* Google Analytics measurement ID, e.g. G-XXXXXXXXXX */
+ var K="ps-consent";function get(){try{return localStorage.getItem(K)}catch(e){return null}}function set(v){try{localStorage.setItem(K,v)}catch(e){}}
+ function load(){if(!GA_ID||window.__ga)return;window.__ga=1;var s=document.createElement("script");s.async=1;s.src="https://www.googletagmanager.com/gtag/js?id="+GA_ID;document.head.appendChild(s);
+  window.dataLayer=window.dataLayer||[];window.gtag=function(){dataLayer.push(arguments)};gtag("js",new Date());gtag("config",GA_ID,{anonymize_ip:true})}
+ var b=document.getElementById("ck");
+ if(GA_ID){var c=get();if(c==="yes")load();else if(c!=="no")b.hidden=false}
+ document.getElementById("ckYes").onclick=function(){set("yes");b.hidden=true;load()};
+ document.getElementById("ckNo").onclick=function(){set("no");b.hidden=true};
+ var cs=document.getElementById("cookieSettings");if(cs)cs.onclick=function(e){e.preventDefault();if(GA_ID)b.hidden=false};
+})();
+</script>
 </body></html>
