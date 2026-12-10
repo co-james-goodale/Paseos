@@ -540,7 +540,7 @@ function renderTownRail(){
  $("townRail").innerHTML=`<button class="tw" type="button" data-openloc aria-pressed="${locActive()}">${PIN}${esc(locLabel())}</button>`+
   sel.concat(rest).map(n=>`<button class="tw" type="button" data-town="${esc(n)}" aria-pressed="${sel.includes(n)}">${esc(n)} <span class="n">${TOWNS[n]?.n||0}</span></button>`).join("");
  $("locTxt").textContent=locLabel()}
-const STATE_NAMES={AL:"Alabama",FL:"Florida",GA:"Georgia",IL:"Illinois",IN:"Indiana",KY:"Kentucky",MI:"Michigan",MS:"Mississippi",NC:"North Carolina",OH:"Ohio",SC:"South Carolina",TN:"Tennessee",TX:"Texas",VA:"Virginia"};
+const STATE_NAMES={AZ:"Arizona",CA:"California",CO:"Colorado",NM:"New Mexico",NV:"Nevada",OK:"Oklahoma",OR:"Oregon",UT:"Utah",WA:"Washington",AL:"Alabama",FL:"Florida",GA:"Georgia",IL:"Illinois",IN:"Indiana",KY:"Kentucky",MI:"Michigan",MS:"Mississippi",NC:"North Carolina",OH:"Ohio",SC:"South Carolina",TN:"Tennessee",TX:"Texas",VA:"Virginia"};
 let PICK_STATE=null;
 /* city picker: one row of states, then only the chosen state's cities, nearest first when we know where you are */
 function renderPicker(tabsId,chipsId,showSel){
