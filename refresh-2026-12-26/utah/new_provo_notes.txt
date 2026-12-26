@@ -1,0 +1,24 @@
+PROVO / UTAH VALLEY SCRAPE NOTES (window 2026-12-26 to 2027-01-25, run 2026-12-26)
+
+CANCELLATIONS
+- No existing event was shown as cancelled by any source fetched.
+
+FAILED OR EMPTY SOURCES
+- Velour Live Music Gallery: velourlive.com/shows renders no listings (JS calendar); Songkick shows 0 upcoming; Bandsintown venue page shows only undated May shows; 24tix venue page empty. No Velour shows could be verified. Only dated Velour item found (Open Mic, venunite.com) is 2027-01-30, outside window.
+- Comedy Sportz Provo (36 W Center St, now Comedy Box Utah): comedysportzutah.com redirects to comedyboxutah.com, which was blocked (not on allowlist); nowplayingutah and atly show no dated shows. No Comedy Sportz dates found.
+- Springville Museum of Art (smofa.org): only long-run exhibitions (Contemporary Portraiture through 2027-07-23; Soviet Art through May 2028), no dated events in window. springvilleutah.gov calendar shows nothing after Jan 2. Wednesday Night Tours page lists only 2026-12-09 in range.
+- Estate sales: estatesales.net Provo/Orem shows 0 sales; only nearby item is a Retro Roadshow Auctions listing in Saratoga Springs on 2027-01-14 (outside target towns, skipped). estatesales.org Provo only had Feb 2026 sales.
+- utahvalley.com events: no 2027 page surfaced in search; not fetched.
+- gouvu.com schedule pages blocked (not on allowlist). UVU women's basketball schedule taken from bettoredge printable schedule plus opponent pages (UCSD, UC Irvine, CSUN): only home games in window are 2027-01-07 (UCSD) and 2027-01-09 (UC Irvine), both already listed. Rest of January is road games.
+- UVU wrestling: rateyourseats lists only road duals in Jan 2027 (Jan 24 at Northern Colorado, Jan 30 at Arizona State). No home meets in window found.
+- SCERA (scera.org): only Good Vibe Nation Jan 9 (already listed); Finding Nemo starts Feb 1.
+- The Ruth and Nathan Hale Theater: only Frozen (runs through 2027-01-09, already listed); next show Dear Evan Hansen opens Feb 8.
+- Covey Center: no further dates beyond those listed, plus Dec 28 Improvised Christmas and Jan 23 Snow White (added).
+- Noorda Center (UVU): no community events between Dec 12 and Mar 25. Signature series page blocked.
+- Utah Valley Symphony, Utah Symphony: nothing in Utah County in window.
+- jambase blocked by robots; gametime page truncated.
+
+DATA CONFLICTS
+- Provo Farmers Winter Market: marketspread (official vendor platform) lists Pioneer Park, 500 W Center St; allevents.in lists Provo Towne Centre for Jan 23. Used marketspread. No Dec 26 or Jan 2 market dates listed.
+- BYU Men's Volleyball venue Smith Fieldhouse is a new venue; lat/lng not added (not reliably known).
+- New venues without coordinates: Smith Fieldhouse, Pioneer Park, B-Side HiFi, BYU Arts Building Cinema, BYU Arts Building Mainstage Theatre, BYU Music Building Concert Hall, BYU Music Building Recital Hall, Provo City Library Ballroom (all Provo).

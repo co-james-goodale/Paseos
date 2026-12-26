@@ -1,0 +1,58 @@
+VENUES (name|town|lat|lng):
+Marriott Center|Provo|40.2522|-111.6492
+LaVell Edwards Stadium|Provo|40.2577|-111.6545
+Covey Center for the Arts|Provo|40.2339|-111.6667
+SCERA Center for the Arts|Orem|40.2856|-111.6935
+Mountain View High School|Orem|40.297|-111.709
+UCCU Center|Orem|40.2785|-111.7146
+American Fork Amphitheater|American Fork|40.3893|-111.7802
+The Ruth and Nathan Hale Theater|Pleasant Grove|40.3641|-111.7385
+Utah County Historical Courthouse|Provo|40.2336|-111.6585
+Provo Beach|Provo|40.2989|-111.656
+Provo Recreation Center|Provo|40.2406|-111.6649
+Classic Fun Center|Orem|40.2931|-111.6946
+University Place|Orem|40.2749|-111.6833
+Provo Towne Centre|Provo|40.2162|-111.6626
+Utah City|Orem|40.2969|-111.6946
+BYU Museum of Art|Provo|40.2508|-111.6481
+
+EXISTING EVENTS (date|venue|name):
+2026-12-26|The Ruth and Nathan Hale Theater|Frozen: The Musical
+2026-12-27|Covey Center for the Arts|An Improvised Christmas
+2026-12-28|The Ruth and Nathan Hale Theater|Frozen: The Musical
+2026-12-29|The Ruth and Nathan Hale Theater|Frozen: The Musical
+2026-12-30|Marriott Center|BYU Women's Basketball vs. Kansas State
+2026-12-30|The Ruth and Nathan Hale Theater|Frozen: The Musical
+2026-12-30|Covey Center for the Arts|Mariachi Guzman
+2026-12-31|Provo Beach|Noon Year's Eve at Provo Beach
+2026-12-31|University Place|New Year's Eve Celebration
+2026-12-31|Provo Recreation Center|New Years Countdown Kaleidoscope Party
+2026-12-31|Classic Fun Center|Toddler New Year's Eve Balloon Drop
+2026-12-31|UCCU Center|UVU Men's Basketball vs. Bakersfield
+2027-01-02|Marriott Center|BYU Women's Basketball vs. Houston
+2027-01-02|The Ruth and Nathan Hale Theater|Frozen: The Musical
+2027-01-02|UCCU Center|UVU Men's Basketball vs. CSUN
+2027-01-04|Covey Center for the Arts|JK LIVE! In January
+2027-01-04|The Ruth and Nathan Hale Theater|Frozen: The Musical
+2027-01-05|The Ruth and Nathan Hale Theater|Frozen: The Musical
+2027-01-06|The Ruth and Nathan Hale Theater|Frozen: The Musical
+2027-01-06|Marriott Center|BYU Men's Basketball vs. Cincinnati
+2027-01-07|Covey Center for the Arts|Lifehouse Performing Arts Academy: Who I Am Is More Important Than What I Can Do
+2027-01-07|The Ruth and Nathan Hale Theater|Frozen: The Musical
+2027-01-07|UCCU Center|UVU Women's Basketball vs. UC San Diego
+2027-01-08|The Ruth and Nathan Hale Theater|Frozen: The Musical
+2027-01-09|Marriott Center|BYU Women's Basketball vs. Arizona State
+2027-01-09|The Ruth and Nathan Hale Theater|Frozen: The Musical
+2027-01-09|SCERA Center for the Arts|Good Vibe Nation: Salute to the Beach Boys
+2027-01-09|Marriott Center|BYU Men's Basketball vs. Kansas
+2027-01-09|UCCU Center|UVU Women's Basketball vs. UC Irvine
+2027-01-12|BYU Museum of Art|Van Gogh to Playdough: Landscapes and Maps
+2027-01-14|UCCU Center|UVU Men's Basketball vs. UC Santa Barbara
+2027-01-16|Marriott Center|BYU Women's Basketball vs. Oklahoma State
+2027-01-16|UCCU Center|UVU Men's Basketball vs. Cal Poly
+2027-01-16|Marriott Center|BYU Men's Basketball vs. Utah
+2027-01-21|UCCU Center|UVU Men's Basketball vs. California Baptist
+2027-01-22|Covey Center for the Arts|Dance Conservatory: Snow White
+2027-01-22|BYU Museum of Art|Art After Dark
+2027-01-23|Marriott Center|BYU Men's Basketball vs. West Virginia
+2027-01-23|UCCU Center|UVU Men's Basketball vs. UC Riverside

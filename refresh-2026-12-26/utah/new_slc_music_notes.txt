@@ -1,0 +1,32 @@
+SLC music/comedy collection notes (run 2026-12-26)
+
+CANCELLATIONS FOUND
+- 2027-01-02 The Depot, "Club 90s: 2010's Night" (existing event): Songkick venue page marks Club 90's on Sat 02 Jan 2027 as "canceled".
+  https://www.songkick.com/venues/983-depot
+  (americanarenas.com still listed it at 8:00 PM, so check before removing.)
+
+VENUE DISCREPANCIES ON EXISTING EVENTS (not cancellations, worth checking)
+- 2026-12-30 Isoxo: existing says Secret Warehouse; JamBase and ConcertFix list ISOxo at Rockwell at The Complex, 8:00 PM.
+  https://www.jambase.com/concerts/us/utah , https://concertfix.com/concerts/salt-lake-city-ut+kilby-court
+- 2026-12-31 Josh Baker: existing says The Complex; ConcertFix lists Secret Warehouse, 7:00 PM (Songkick and JamBase say Rockwell at the Complex).
+- 2027-01-01 Klangkuenstler: existing says The Complex; EventWorld lists Secret Warehouse (Songkick says Rockwell at the Complex).
+- 2027-01-23 Riordan: existing says Park City Live; Discotech lists it at The Marquis (same 427 Main St address), 9:00 PM. NGHTMRE on 2027-01-22 was filed under "Park City Live" for the same reason.
+- 2026-12-31 Karl Denson: ConcertFix calls it "Karl Denson's AfroSonic", 9:00 PM.
+
+SOURCES THAT FAILED OR GAVE NOTHING USABLE
+- Songkick metro calendar pages 2 to 9 (?page=2 and up): blocked by the fetch allowlist, so I only read page 1 of the 2027 and january-2027 calendars. Genre pages helped fill some gaps.
+- JamBase SLC-area page 8 and Utah page 2: blocked by the allowlist. SLC-area page 11 said "no concerts match".
+- Ticketmaster discover pages other than the first two and page 10: blocked by the allowlist. Ticketmaster comedy page had nothing after Oct 2026.
+- kilbycourt.com, thecomplexslc.com calendar, thedepot venue site, visitsaltlake.com events: no usable calendar page turned up in search, so I used Songkick, JamBase and ConcertFix venue pages.
+- Songkick venue pages for The Complex, Sky SLC, Metro Music Hall, Park City Live and Peery's Egyptian Theater: nothing new in the window.
+- Discotech Sky and Soundwell pages: "No events found".
+- artstickets.utah.edu (Kingsbury Hall): no events in the window.
+- saltlakecountyarts.org events page: only partly readable (very long page).
+- visitogden.com: the event pages I found were for 2026 dates outside the window.
+- Wiseguys Cabaret page was a stored copy from 2026-10. Rick Glassman (Jan 15 to 16) and Maxi Witrak (Jan 10) come from HappeningNext only.
+
+OTHER NOTES
+- Chute Eleven (Deer Valley) DJ dates come from a TownLift article dated December 2026 that lists month and day without a year. They are filed as Dec 2026 and Jan 2027. JamBase put Chromeo at Snow Park Outdoor Amphitheater; TownLift says Chute Eleven.
+- Madds Buckley (Jan 24): Songkick says doors at 7:00 PM, but Ticketmaster and ConcertFix say 6:00 PM, so t is "See listing".
+- Candlelight prices are Fever's "From" prices. Disney Love Songs (Jan 16) also has a 7:00 PM seating, and Sinatra and Nat King Cole (Jan 22) also has an 8:30 PM seating.
+- Lat/lng for the new venues are approximate street positions: The Grand America Hotel (555 S Main), Salt Lake Masonic Temple (650 E South Temple), Urban Lounge (241 S 500 E). Chute Eleven and Park City Mountain have no coordinates.

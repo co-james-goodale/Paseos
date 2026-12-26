@@ -1,0 +1,33 @@
+St. George / Greater Zion collection notes (run 2026-12-26), window 2026-12-26 to 2027-01-25
+
+CANCELLATIONS
+- None found. No source showed any existing event as cancelled.
+
+CONFIRMATIONS AND EXTRA DETAIL FOR EXISTING EVENTS
+- SeatGeek (Burns Arena) shows these start times: Women vs Idaho 12/31 at 2:00 PM, Women vs Eastern Washington 1/2 at 1:00 PM, Men vs Portland State 1/7 at 7:00 PM, Men vs Northern Colorado 1/9 at 7:00 PM, Women vs Northern Arizona 1/14 at 7:00 PM, Men vs Southern Utah 1/16 at 7:00 PM, Men vs Montana 1/18 at 7:00 PM.
+- The St. George Children's Museum Noon Day Drop on 12/31 runs 10:00 AM to 12:30 PM, with the drop at noon. General admission $10, members $5 (sgchildrensmuseum.org).
+- Tuacahn Saturday Market: tuacahn.org/saturday-market lists 12/26, 1/2, 1/9, 1/16 and 1/23, 10 AM to 2 PM. 1/16 and 1/23 were added as new.
+- Downtown Farmers Market St. George: 12/26 is the last date of the season. There is no market in January (Greater Zion listing).
+- Up and Away Balloon Fest runs 1/15 to 1/16 at Staheli Family Farm, 3400 S Washington Fields Rd.
+
+FAILED OR EMPTY SOURCES
+- utahtechtrailblazers.com schedule pages: blocked (not on allowlist). Used the official 2026-27 schedule news releases plus SeatGeek for times.
+- tuacahn.org organizer page 1 and calendar after 1/2: blocked or empty. Tuacahn has no shows in the window; The Play That Goes Wrong starts 1/29.
+- greaterzion.com/events: blocked. events.greaterzion.com worked, and I followed its event chain all the way through. It has no listings between 1/8 and 1/15.
+- utahtech.edu arts calendar: calendar.utahtech.edu and the evenue performing arts list were blocked. tickets.utahtech.edu/events-calendar did not load. music.utahtech.edu says "TBA". Songkick and American Arenas list no America First (Cox) PAC events until 2/26.
+- The Electric Theater: Encore Performing Arts Thundertix says "no events available". No Electric Theater events found in the window.
+- Hurricane Fine Arts Center and Rattlin' D Playhouse: no 2027 listings found.
+- Dixie Convention Center: no public shows in the window (no home, gun, RV or bridal show). The Home Show is 3/12 to 3/14/2027, the Virgin River Half is 2/13/2027, and the only event in the window is the UASSP principals conference (1/25 to 1/27, a professional event, skipped). A Dixie Center gun show listing at utahcarrylaws.com had no dates.
+- estatesales.net (St. George, 84770 and Washington 84780) and estatesales.org: 0 local sales. The only nearby listing is a Mesquite NV auction (1/13), skipped as out of area.
+- Songkick, Bandsintown, Shazam and Vivid Seats concerts: no dated St. George concerts in the window.
+- sgcity.org: redirects to sgcityutah.gov. Used the city's Spring Guide 2027 PDF instead.
+- St. George News (stgeorgeutah.com): could not find a usable event calendar page.
+- Zion NP calendar (nps.gov): empty. Snow Canyon State Park events: none in the window.
+- Washington County Library blog: no current dated items.
+- sgmt.org (St. George Musical Theater): blocked. Joseph dates come from a KSL article, and no show times were available.
+- Kayenta Arts site: only past events.
+
+SKIPPED ON PURPOSE
+- Southern Utah Funday Market 1/24: the 2nd and 4th Sunday pattern points to it, but no fetched page listed that specific date.
+- Super Bowl Slowpitch Tournament 1/22 to 1/23 (city guide): no location listed.
+- Allevents items that are actually in Washington DC, Ogden or Washington Terrace, plus church services, networking meetups and business openings.

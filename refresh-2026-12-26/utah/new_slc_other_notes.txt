@@ -1,0 +1,29 @@
+NOTES: SLC / Wasatch Front, window 2026-12-26 to 2027-01-25
+
+CANCELLATIONS / CHANGES TO EXISTING EVENTS
+- No existing event was found shown as cancelled in the sources fetched.
+
+TEAM / SOURCE STATUS
+- Utah Grizzlies: no home games exist in the window. The team moved to Trenton, New Jersey (CURE Insurance Arena) starting with the 2026-27 ECHL season; 2025-26 was its final Utah season.
+  https://www.ksl.com/article/51372209/utah-grizzlies-announce-move-to-new-jersey-in-2026
+  The utahgrizzlies.com home .ics feed and the SeatGeek Grizzlies schedule are both empty.
+- Utah Jazz: no home game on 2027-01-24 (away at Phoenix) or 2027-01-25 (no game). Next home game is 2027-01-26 vs Milwaukee. https://www.nba.com/team/1610612762/jazz/schedule
+- Utah Mammoth: 2027-01-25 vs Minnesota Wild is a home game (added). Nothing on 2027-01-24. The 2027-01-18 game vs San Jose does not appear on the home list. https://seatgeek.ca/utah-mammoth-tickets/schedule?schedules=home
+- Utah gymnastics: the only home meet in the window is 2027-01-18 vs Southern Utah, already listed. Next home meet is 2027-01-29 vs Boise State, outside the window. https://www.rateyourseats.com/tickets/utah-utes-gymnastics
+- Utes men's and women's basketball: every home game in the window is already listed.
+- SLC Stars: every home game in the window is already listed.
+- Ballet West: Nutcracker ends 2026-12-26 (added). Nothing else until Don Quixote, Feb 12 to 20, 2027. https://www.balletwest.org/assets/doc/Season-Brochure-2026-27-web-f62b35039d.pdf
+- Pioneer Theatre: no shows in the window. Mean Girls opens 2027-01-29. https://pioneertheatre.org/26-27-season-announcement/
+- Sundance Film Festival 2027 is in Boulder, Colorado (Jan 21 to 31, 2027), not Park City, so it was not added. https://www.sundance.org/blogs/2027-sundance-film-festival-to-take-place-january-21-31-in-boulder-colorado/
+- Downtown SLC Winter Market: the 2026-27 site is the Civic Center, 209 E 500 S, not the Rio Grande Depot. It runs Saturdays, 10am to 2pm, Nov 14 to Apr 17. https://www.slcfarmersmarket.org/getting-here
+- Estate sales: estatesales.net shows 0 in-person sales in the 15-day view for the Salt Lake City zips checked (84115, 84109, West Jordan, Sandy 84093). The only listing is an online-only, shipping-only jewelry auction (Saratoga Springs, Jan 14), and its listing conflicts on the year, so it was skipped. https://www.estatesales.net/UT/Saratoga-Springs/84045/5197632
+
+FAILED / SKIPPED SOURCES
+- estatesales.org Salt Lake City: fetch failed (client error). https://estatesales.org/estate-sales/ut/salt-lake-city
+- utahpresents.org (Kingsbury Hall calendar): blocked; artstickets.utah.edu redirects there.
+- Desert Star Playhouse: no 2027 show listing found by search.
+- Tracy Aviary: the only result was an outdated event page; no listings for the window.
+- visitsaltlake.com Winter Weekend and Winter Roundup pages: only already-listed events, or events after the window.
+- Ogden Christmas Village: visitogden page shows only the 2025-26 season dates, so it was skipped.
+- Layton Winter Collector Market (fairsandfestivals.net) lists Jan 24-25, 2027, but its hours are for Sat/Sun and those dates fall on Sun/Mon, so it was skipped as unreliable. https://www.fairsandfestivals.net/events/details/2027-layton-winter-collector-market
+- Aquarium Lantern Festival: the aquarium page gives no year, so the dates and prices come from the Utah Business article of Dec 11, 2026.

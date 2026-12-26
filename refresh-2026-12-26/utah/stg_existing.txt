@@ -1,0 +1,58 @@
+VENUES (name|town|lat|lng):
+Tuacahn Center for the Arts|Ivins|37.2006|-113.6383
+St. George Tabernacle|St. George|37.1078|-113.5842
+Red Hills Desert Garden|St. George|37.1171|-113.5746
+Thunder Junction All Abilities Park|St. George|37.073|-113.5915
+Hurricane Community Center Park|Hurricane|37.1753|-113.2899
+Burns Arena|St. George|37.1021|-113.5662
+America First Performing Arts Center|St. George|37.1027|-113.566
+Dixie High School|St. George|37.0948|-113.5905
+St. George Children's Museum|St. George|37.1063|-113.5843
+The Electric Theater|St. George|37.1084|-113.5826
+Vernon Worthen Park|St. George|37.1033|-113.5763
+Veterans Park Washington City|Washington|37.1305|-113.5083
+Staheli Family Farm|Washington|37.1305|-113.5083
+St. George Art Museum|St. George|37.1112|-113.5829
+Sears Art Museum|St. George|37.1046|-113.5672
+Dolores Dore Eccles Fine Arts Center|St. George|37.1046|-113.5672
+Red Cliff Gallery|St. George|37.1117|-113.5804
+Canyon Community Center|Springdale|37.1889|-112.9986
+Downtown St. George Holiday Village|St. George|37.108|-113.584
+Bricks & Minifigs St. George|St. George|37.1112|-113.5595
+The Fields at Little Valley|St. George|37.0965|-113.5684
+Hurricane Fine Arts Center|Hurricane|37.1753|-113.2899
+Rattlin' D Playhouse|Hurricane|37.1753|-113.2899
+Washington County Legacy Park|Hurricane|37.1753|-113.2899
+St. George Utah Temple|St. George|37.1034|-113.5786
+Sand Hollow State Park|Hurricane|37.1153|-113.3853
+Ivins City Park|Ivins|37.1686|-113.6794
+St. George Town Square|St. George|37.1086|-113.585
+Red Cliffs Mall|St. George|37.1052|-113.5519
+Southern Utah Funday Market|St. George|37.1112|-113.585
+Saints & Sinners|St. George|37.0965|-113.5684
+Tech Ridge|St. George|37.0965|-113.5684
+Fish Rock Grille|St. George|37.0965|-113.5684
+Hurricane Branch Library|Hurricane|37.1753|-113.2899
+Santa Clara Branch Library|Ivins|37.1686|-113.6794
+St. George Branch Library|St. George|37.0965|-113.5684
+
+EXISTING EVENTS (date|venue|name):
+2026-12-26|Vernon Worthen Park|Downtown Farmers Market St. George
+2026-12-26|Tuacahn Center for the Arts|Tuacahn Saturday Market
+2026-12-26|St. George Branch Library|Free Movie Matinee
+2026-12-27|Southern Utah Funday Market|Southern Utah Funday Market
+2026-12-31|St. George Children's Museum|Noon Day Balloon Drop
+2026-12-31|Burns Arena|Utah Tech Women's Basketball vs. Idaho
+2027-01-02|Tuacahn Center for the Arts|Tuacahn Saturday Market
+2027-01-02|Saints & Sinners|Run It Back
+2027-01-02|Burns Arena|Utah Tech Women's Basketball vs. Eastern Washington
+2027-01-07|Burns Arena|Utah Tech Men's Basketball vs. Portland State
+2027-01-09|Tuacahn Center for the Arts|Tuacahn Saturday Market
+2027-01-09|Burns Arena|Utah Tech Men's Basketball vs. Northern Colorado
+2027-01-10|Southern Utah Funday Market|Southern Utah Funday Market
+2027-01-14|Burns Arena|Utah Tech Women's Basketball vs. Northern Arizona
+2027-01-15|Tech Ridge|Knights Quest: Dragon's Tail Stair Climb
+2027-01-15|Staheli Family Farm|Up and Away Balloon & Music Fest
+2027-01-16|Burns Arena|Utah Tech Men's Basketball vs. Southern Utah
+2027-01-18|Burns Arena|Utah Tech Men's Basketball vs. Montana
+2027-01-20|Washington County Legacy Park|Winter 4x4 Jamboree

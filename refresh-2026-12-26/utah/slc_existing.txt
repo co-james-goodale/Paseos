@@ -1,0 +1,183 @@
+VENUES (name|town|lat|lng):
+Delta Center|Downtown|40.7683|-111.9011
+Rice-Eccles Stadium|University|40.76|-111.8489
+Jon M. Huntsman Center|University|40.7621|-111.8388
+Eccles Theater|Downtown|40.7629|-111.8889
+Regent Street Black Box|Downtown|40.7629|-111.8889
+Abravanel Hall|Downtown|40.7672|-111.896
+Capitol Theatre|Downtown|40.7646|-111.8925
+Rose Wagner Performing Arts Center|Downtown|40.7618|-111.8957
+Mid-Valley Performing Arts Center|Murray|40.6676|-111.9446
+The Complex|Downtown|40.7672|-111.9077
+The Depot|Downtown|40.769|-111.9035
+Metro Music Hall|Downtown|40.7672|-111.9093
+Kingsbury Hall|University|40.7628|-111.8508
+Soundwell|Downtown|40.7652|-111.896
+Sky SLC|Downtown|40.7652|-111.896
+The Union Event Center|Downtown|40.7737|-111.9047
+Maverik Center|West Valley City|40.7008|-111.9476
+The State Room|Downtown|40.7556|-111.8876
+The Commonwealth Room|Downtown|40.7253|-111.896
+The Pearl On Main|Murray|40.6111|-111.8994
+Leatherheads Sports Bar|Sandy|40.5247|-111.8638
+Aces High Saloon|Murray|40.6994|-111.8889
+Egyptian Theatre|Park City|40.6436|-111.4958
+Park City Live|Park City|40.6444|-111.4955
+Utah's Hogle Zoo|University|40.7503|-111.8143
+Tracy Aviary|Downtown|40.7454|-111.8749
+Thanksgiving Point Ashton Gardens|Lehi|40.429|-111.897
+Loveland Living Planet Aquarium|South Jordan|40.5321|-111.8939
+Utah Cultural Celebration Center|West Valley City|40.7034|-111.9285
+Red Butte Garden|University|40.7666|-111.8247
+The Little America Hotel|Downtown|40.759|-111.8913
+Wheeler Historic Farm|Murray|40.6385|-111.8655
+Hale Centre Theatre|Sandy|40.5735|-111.888
+Desert Star Playhouse|Murray|40.6693|-111.888
+Pioneer Theatre Company|University|40.7631|-111.8538
+Draper Historic Theatre|Sandy|40.5251|-111.8657
+Ogden Christmas Village|Ogden|41.223|-111.9738
+Sheraton Park City|Park City|40.6461|-111.498
+Wiseguys Comedy Cafe|Downtown|40.7623|-111.9034
+Kilby Court|Downtown|40.7505|-111.9037
+Clubhouse on South Temple|University|40.769|-111.866
+Browning Center at Weber State|Ogden|41.1924|-111.9446
+Secret Warehouse|Downtown|40.7608|-111.891
+Mutiny Warehouse|Downtown|40.7608|-111.891
+Eleven SLC|Downtown|40.7608|-111.891
+Downstairs Park City|Park City|40.6461|-111.498
+Flanagan's on Main|Park City|40.6461|-111.498
+Eve SLC|Downtown|40.7608|-111.891
+Quarters Arcade Bar|Downtown|40.7608|-111.891
+801 Event Center|Downtown|40.7608|-111.891
+
+EXISTING EVENTS (date|venue|name):
+2026-12-26|Delta Center|Utah Jazz vs. Indiana Pacers
+2026-12-26|Clubhouse on South Temple|Candlelight: Tribute to Fleetwood Mac
+2026-12-26|Eccles Theater|Mannheim Steamroller Christmas
+2026-12-28|Eccles Theater|Derek Hough: Dance For The Holidays
+2026-12-29|Delta Center|Utah Mammoth vs. New Jersey Devils
+2026-12-29|Jon M. Huntsman Center|Utah Utes Men's Basketball vs. Air Force
+2026-12-30|Delta Center|Utah Jazz vs. New York Knicks
+2026-12-30|Jon M. Huntsman Center|Utah Utes Women's Basketball vs. Houston
+2026-12-30|Secret Warehouse|Isoxo
+2026-12-31|Rice-Eccles Stadium|NHL Winter Classic: Utah Mammoth vs. Colorado Avalanche
+2026-12-31|Wiseguys Comedy Cafe|Emo Philips
+2026-12-31|Wiseguys Comedy Cafe|Jamie Wolf
+2026-12-31|Park City Live|DJ Spider
+2026-12-31|The Complex|Josh Baker
+2026-12-31|The Commonwealth Room|Karl Denson's Tiny Universe
+2026-12-31|Soundwell|Moontricks with Redfoot
+2026-12-31|Delta Center|Post Malone and Alesso
+2026-12-31|Secret Warehouse|RANGER Sound Car
+2027-01-01|Wiseguys Comedy Cafe|Emo Philips
+2027-01-01|Wiseguys Comedy Cafe|Jamie Wolf
+2027-01-01|Delta Center|Utah Jazz vs. Boston Celtics
+2027-01-01|The Complex|Klangkuenstler
+2027-01-01|Secret Warehouse|RANGER Sound Car
+2027-01-01|Egyptian Theatre|Toast
+2027-01-02|Jon M. Huntsman Center|Utah Utes Women's Basketball vs. Kansas State
+2027-01-02|Wiseguys Comedy Cafe|Emo Philips
+2027-01-02|Wiseguys Comedy Cafe|Jamie Wolf
+2027-01-02|The Depot|Club 90s: 2010's Night
+2027-01-02|Delta Center|Utah Mammoth vs. Vancouver Canucks
+2027-01-02|Metro Music Hall|Blade Rave: A Vampire Themed Rave
+2027-01-02|The Complex|Kettama
+2027-01-02|Egyptian Theatre|Toast
+2027-01-02|Abravanel Hall|Utah Symphony: Video Games Live
+2027-01-04|Delta Center|Utah Jazz vs. Brooklyn Nets
+2027-01-05|Delta Center|Utah Mammoth vs. Ottawa Senators
+2027-01-05|Eccles Theater|Beetlejuice (Broadway at the Eccles)
+2027-01-05|Wiseguys Comedy Cafe|Brad Williams
+2027-01-06|Wiseguys Comedy Cafe|Brad Williams
+2027-01-06|Aces High Saloon|Conjurer
+2027-01-06|Kilby Court|Moontour
+2027-01-06|Jon M. Huntsman Center|Utah Utes Men's Basketball vs. Kansas
+2027-01-07|Maverik Center|U.S. Figure Skating Championships: Pairs Short Program
+2027-01-07|Maverik Center|U.S. Figure Skating Championships: Rhythm Dance
+2027-01-07|Clubhouse on South Temple|The Jazz Room: Marvin Gaye, A Night of Soul
+2027-01-07|Maverik Center|U.S. Figure Skating Championships: Women's Short Program
+2027-01-07|Browning Center at Weber State|Utah Symphony: Rachmaninoff's Symphony No. 3 in Ogden
+2027-01-07|The Pearl On Main|Aaron Golay and Sammy Brue
+2027-01-07|Wiseguys Comedy Cafe|Brad Williams
+2027-01-07|Egyptian Theatre|The Original Wailers
+2027-01-08|Maverik Center|U.S. Figure Skating Championships: Men's Short Program and Women's Free Skate
+2027-01-08|Wiseguys Comedy Cafe|Emily Catalano
+2027-01-08|Wiseguys Comedy Cafe|Mark Gagnon
+2027-01-08|Delta Center|Monster Jam
+2027-01-08|Eve SLC|Dub FX
+2027-01-08|Rose Wagner Performing Arts Center|Emerge: Repertory Dance Theatre
+2027-01-08|Downstairs Park City|Mike Stern
+2027-01-08|Eleven SLC|Simba Sax
+2027-01-08|Egyptian Theatre|The Original Wailers
+2027-01-08|Abravanel Hall|Utah Symphony: Rachmaninoff's Symphony No. 3
+2027-01-09|Delta Center|Monster Jam
+2027-01-09|Maverik Center|U.S. Figure Skating Championships: Free Dance and Awards
+2027-01-09|Maverik Center|U.S. Figure Skating Championships: Pairs Free Skate with Alysa Liu
+2027-01-09|Wiseguys Comedy Cafe|Emily Catalano
+2027-01-09|Wiseguys Comedy Cafe|Mark Gagnon
+2027-01-09|The Complex|Emo Night Karaoke
+2027-01-09|The State Room|Melissa Chilinski
+2027-01-09|Egyptian Theatre|The Original Wailers
+2027-01-09|Jon M. Huntsman Center|Utah Utes Men's Basketball vs. Cincinnati
+2027-01-10|Maverik Center|U.S. Figure Skating Championships: Men's Free Skate and Awards
+2027-01-10|Delta Center|Monster Jam
+2027-01-10|The State Room|Patty Griffin
+2027-01-11|The State Room|Patty Griffin
+2027-01-12|Delta Center|Utah Jazz vs. Chicago Bulls
+2027-01-12|Kilby Court|Herring with drunk in june and Fairly Often
+2027-01-12|Eccles Theater|The Legend of Korra in Concert
+2027-01-13|Delta Center|Utah Mammoth vs. Detroit Red Wings
+2027-01-13|Mid-Valley Performing Arts Center|Fearless Dance Company Winter Benefit Show
+2027-01-14|Delta Center|Utah Jazz vs. Charlotte Hornets
+2027-01-14|Egyptian Theatre|The Lone Bellow
+2027-01-14|Metro Music Hall|Wolves in the Throne Room
+2027-01-15|Delta Center|Utah Mammoth vs. Los Angeles Kings
+2027-01-15|The Depot|Club 90's
+2027-01-15|Wiseguys Comedy Cafe|Duncan Trussell
+2027-01-15|Mutiny Warehouse|Effin with Nikita, the Wicked and AYCH
+2027-01-15|The Complex|Ian Asher
+2027-01-15|The Pearl On Main|LionFish
+2027-01-15|The State Room|Steely Dead
+2027-01-15|Egyptian Theatre|The Lone Bellow
+2027-01-16|Jon M. Huntsman Center|Utah Utes Women's Basketball vs. Kansas
+2027-01-16|Maverik Center|Salt Lake City Stars vs. Coachella Valley Lakers
+2027-01-16|Soundwell|J. Worra
+2027-01-16|Quarters Arcade Bar|LYXX
+2027-01-16|Egyptian Theatre|The Lone Bellow
+2027-01-16|Capitol Theatre|Utah Opera: Rossini's Cinderella
+2027-01-17|Delta Center|Utah Jazz vs. Sacramento Kings
+2027-01-17|The Depot|Laura Clery
+2027-01-17|Metro Music Hall|The Lucha Project
+2027-01-18|Jon M. Huntsman Center|Utah Gymnastics vs. Southern Utah
+2027-01-18|Kilby Court|Seb Lowe
+2027-01-19|Maverik Center|Salt Lake City Stars vs. San Diego Clippers
+2027-01-19|Jon M. Huntsman Center|Utah Utes Women's Basketball vs. Oklahoma State
+2027-01-19|Kilby Court|Vs Self
+2027-01-19|Mid-Valley Performing Arts Center|Winterfest: BYU Ballroom Dance Company
+2027-01-20|Delta Center|Utah Jazz vs. LA Clippers
+2027-01-20|Jon M. Huntsman Center|Utah Utes Men's Basketball vs. West Virginia
+2027-01-20|Wiseguys Comedy Cafe|David Lucas: Roast Therapy
+2027-01-20|The State Room|Jammy Buffet
+2027-01-20|Rose Wagner Performing Arts Center|Project Move Benefit Concert
+2027-01-20|Soundwell|The Floozies
+2027-01-21|Wiseguys Comedy Cafe|Jamie Lissow: The Marriage Material Tour
+2027-01-21|Wiseguys Comedy Cafe|Michael Longfellow
+2027-01-21|Egyptian Theatre|Dan Tyminski
+2027-01-22|Egyptian Theatre|Dan Tyminski
+2027-01-22|The Complex|Greensky Bluegrass
+2027-01-22|Regent Street Black Box|John Lenti and Emily Nelson
+2027-01-22|The Pearl On Main|Searching for Celia with Local Kin and Seaslak
+2027-01-22|The Depot|Shrek Rave
+2027-01-22|The State Room|Steve Poltz
+2027-01-22|Metro Music Hall|The Body
+2027-01-22|Soundwell|The Glitch Mob
+2027-01-22|The Commonwealth Room|Whitey Morgan and the 78's
+2027-01-22|Mid-Valley Performing Arts Center|Winterfest: Vocal Point and Noteworthy
+2027-01-23|Maverik Center|Salt Lake City Stars vs. Valley Suns
+2027-01-23|Delta Center|Utah Mammoth vs. Boston Bruins
+2027-01-23|Soundwell|Cyclops
+2027-01-23|The Complex|$NOT
+2027-01-23|801 Event Center|EBK Young Joc
+2027-01-23|Park City Live|Riordan
+2027-01-23|The Commonwealth Room|The Motet
+2027-01-23|Kilby Court|Twin Fin
