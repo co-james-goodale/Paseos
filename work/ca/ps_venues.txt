@@ -1,0 +1,47 @@
+Ace Hotel & Swim Club | Palm Springs | 33.8303,-116.5453 | hotel
+Acrisure Arena | Rancho Mirage | 33.7397,-116.4128 | arena
+Agua Caliente Casino Cathedral City | Cathedral City | 33.7797,-116.4653 | casino
+Agua Caliente Casino Palm Springs | Palm Springs | 33.8303,-116.5453 | casino
+Boozehounds Palm Springs | Palm Springs | 33.8303,-116.5453 | club
+CVRep Playhouse | Cathedral City | 33.7797,-116.4653 | theater
+Cabot's Pueblo Museum | Palm Springs | 33.8303,-116.5453 | museum
+Children's Discovery Museum of the Desert | Rancho Mirage | 33.7397,-116.4128 | museum
+College of the Desert | Palm Desert | 33.7222,-116.3745 | market
+Dezart Performs Playhouse | Palm Springs | 33.8303,-116.5453 | theater
+Downtown Cathedral City | Cathedral City | 33.7797,-116.4653 | outdoor
+Empire Polo Club | Indio | 33.7206,-116.2156 | park
+Estate sale, Cathedral City 92234 | Cathedral City | 33.7797,-116.4653 | estate
+Estate sale, Indio 92203 | Indio | 33.7206,-116.2156 | estate
+Estate sale, La Quinta 92253 | La Quinta | 33.6634,-116.31 | estate
+Estate sale, La Quinta Cove 92253 | La Quinta | 33.6634,-116.31 | estate
+Estate sale, Palm Desert 92211 | Palm Desert | 33.7222,-116.3745 | estate
+Estate sale, Palm Springs 92262 | Palm Springs | 33.8303,-116.5453 | estate
+Estate sale, Palm Springs 92264 | Palm Springs | 33.8303,-116.5453 | estate
+Fantasy Springs Resort Casino | Indio | 33.7206,-116.2156 | casino
+Indian Wells Tennis Garden | Indian Wells | 33.7178,-116.34 | stadium
+JW Marriott Desert Springs Resort & Spa | Palm Desert | 33.7222,-116.3745 | hotel
+La Quinta Resort & Club | La Quinta | 33.6634,-116.31 | resort
+Mary Pickford Theater | Cathedral City | 33.7797,-116.4653 | theater
+McCallum Theatre | Palm Desert | 33.7222,-116.3745 | theater
+Old Town Artisan Studios | La Quinta | 33.6634,-116.31 | gallery
+Old Town La Quinta | La Quinta | 33.6634,-116.31 | market
+PGA West | La Quinta | 33.6634,-116.31 | resort
+Palm Canyon Drive | Palm Springs | 33.8303,-116.5453 | outdoor
+Palm Canyon Theatre | Palm Springs | 33.8303,-116.5453 | theater
+Palm Springs Air Museum | Palm Springs | 33.8303,-116.5453 | museum
+Palm Springs Art Museum | Palm Springs | 33.8303,-116.5453 | museum
+Palm Springs Convention Center | Palm Springs | 33.8303,-116.5453 | convention center
+Palm Springs Cultural Center | Palm Springs | 33.8303,-116.5453 | venue
+Palm Springs International Film Festival | Palm Springs | 33.8303,-116.5453 | festival
+Palm Springs Surf Club | Palm Springs | 33.8303,-116.5453 | venue
+Parker Palm Springs | Palm Springs | 33.8303,-116.5453 | hotel
+Plaza Theatre | Palm Springs | 33.8303,-116.5453 | theater
+Rancho Mirage Amphitheater | Rancho Mirage | 33.7397,-116.4128 | amphitheater
+Rancho Mirage Community Park | Rancho Mirage | 33.7397,-116.4128 | park
+Southwest Church Indian Wells | Indian Wells | 33.7178,-116.34 | market
+Spirit Animal at Hotel Zoso | Palm Springs | 33.8303,-116.5453 | club
+Spotlight 29 Casino | Indio | 33.7206,-116.2156 | casino
+Temple Isaiah | Palm Springs | 33.8303,-116.5453 | outdoor
+The Gardens on El Paseo | Palm Desert | 33.7222,-116.3745 | outdoor
+The Living Desert | Palm Desert | 33.7222,-116.3745 | zoo
+The Show at Agua Caliente | Rancho Mirage | 33.7397,-116.4128 | casino theater

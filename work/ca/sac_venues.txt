@@ -1,0 +1,63 @@
+Ace of Spades | Downtown | 38.5816,-121.4944 | club
+Ali Youssefi Square | Downtown | 38.5816,-121.4944 | outdoor
+Cafe Colonial | Downtown | 38.5816,-121.4944 | club
+Cal Expo | East Sacramento | 38.57,-121.455 | fairgrounds
+California Museum | Downtown | 38.5816,-121.4944 | museum
+California State Railroad Museum | Old Sacramento | 38.5843,-121.5049 | museum
+Capital Stage | Midtown | 38.5738,-121.479 | theater
+Channel 24 | Midtown | 38.5738,-121.479 | club
+Crest Theatre | Downtown | 38.5816,-121.4944 | theater
+Davis Farmers Market | Davis | 38.5449,-121.7405 | market
+Eden Gardens Event Center | Elk Grove | 38.4088,-121.3716 | event center
+Elk Grove Fine Arts Center | Elk Grove | 38.4088,-121.3716 | gallery
+Estate sale, Carmichael 95608 | East Sacramento | 38.57,-121.455 | estate
+Estate sale, Davis 95616 | Davis | 38.5449,-121.7405 | estate
+Estate sale, Elk Grove 95624 | Elk Grove | 38.4088,-121.3716 | estate
+Estate sale, Elk Grove 95758 | Elk Grove | 38.4088,-121.3716 | estate
+Estate sale, Folsom 95630 | Folsom | 38.678,-121.1761 | estate
+Estate sale, Granite Bay 95746 | Folsom | 38.678,-121.1761 | estate
+Estate sale, Rancho Cordova 95670 | Folsom | 38.678,-121.1761 | estate
+Estate sale, Roseville 95661 | Roseville | 38.7521,-121.288 | estate
+Estate sale, Roseville 95678 | Roseville | 38.7521,-121.288 | estate sale
+Estate sale, Roseville 95747 | Roseville | 38.7521,-121.288 | estate
+Estate sale, Sacramento 95815 | Downtown | 38.5816,-121.4944 | estate
+Estate sale, Sacramento 95821 | East Sacramento | 38.57,-121.455 | estate
+Estate sale, Sacramento 95822 | Downtown | 38.5816,-121.4944 | estate
+Estate sale, Sacramento 95831 | West Sacramento | 38.5805,-121.5302 | estate
+Estate sale, Wheatland 95692 | Roseville | 38.7521,-121.288 | estate
+Evolution Sacramento | Downtown | 38.5816,-121.4944 | club
+First United Methodist Church Sacramento | Midtown | 38.5738,-121.479 | church
+Folsom Hotel Saloon | Folsom | 38.678,-121.1761 | bar
+Fremont Presbyterian Church | East Sacramento | 38.57,-121.455 | church
+Golden 1 Center | Downtown | 38.5802,-121.4997 | arena
+Goldfield Trading Post Roseville | Roseville | 38.7521,-121.288 | club
+Goldfield Trading Post Sacramento | Midtown | 38.5738,-121.479 | club
+Hard Rock Live Sacramento | Roseville | 38.7521,-121.288 | casino
+Harlow's | Midtown | 38.5738,-121.479 | club
+Harris Center for the Arts | Folsom | 38.678,-121.1761 | performing arts center
+Hornet Pavilion | East Sacramento | 38.57,-121.455 | arena
+Laughs Unlimited | Old Sacramento | 38.5843,-121.5049 | comedy club
+Midtown Farmers Market | Midtown | 38.5738,-121.479 | market
+Midtown Live Sports Pub & Venue | Midtown | 38.5738,-121.479 | bar
+Midtown Sacramento | Midtown | 38.5738,-121.479 | district
+Mondavi Center | Davis | 38.5449,-121.7405 | performing arts center
+Old Ironsides | Downtown | 38.5816,-121.4944 | club
+Punch Line Sacramento | East Sacramento | 38.57,-121.455 | comedy club
+River Fox Train | West Sacramento | 38.5805,-121.5302 | attraction
+SAFE Credit Union Performing Arts Center | Downtown | 38.5816,-121.4944 | theater
+Sacramento Central Farmers Market | Downtown | 38.5816,-121.4944 | market
+Sacramento Comedy Spot | Midtown | 38.5738,-121.479 | comedy club
+Sacramento Memorial Auditorium | Downtown | 38.5816,-121.4944 | auditorium
+Sleep Train Arena | West Sacramento | 38.6491,-121.518 | market
+Sofia Tsakopoulos Center for the Arts | Midtown | 38.5738,-121.479 | theater
+Starlet Room at Harlow's | Midtown | 38.5738,-121.479 | club
+The Boardwalk | Folsom | 38.678,-121.1761 | club
+The Guild Theater | East Sacramento | 38.57,-121.455 | theater
+The Press Club | Midtown | 38.5738,-121.479 | club
+The Rink Studios | Downtown | 38.5816,-121.4944 | club
+The Venue at Thunder Valley Casino Resort | Roseville | 38.7521,-121.288 | casino theater
+The WELL at Sacramento State | East Sacramento | 38.57,-121.455 | arena
+Torch Club | Downtown | 38.5816,-121.4944 | club
+UC Davis Health Pavilion | Downtown | 38.5816,-121.4944 | theater
+University Credit Union Center | Davis | 38.5449,-121.7405 | arena
+Watermelon Music | Davis | 38.5449,-121.7405 | music store

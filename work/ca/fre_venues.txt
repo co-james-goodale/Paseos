@@ -1,0 +1,51 @@
+2nd Space Theatre | Tower District | 36.757,-119.799 | theater
+BarrelHouse Brewing Co. Fresno | Fresno | 36.7378,-119.7871 | brewery
+Christmas Tree Lane (Van Ness Blvd) | Fresno | 36.7378,-119.7871 | outdoor
+Dave & Buster's Fresno | Fresno | 36.7378,-119.7871 | entertainment
+DiCicco's Clovis | Clovis | 36.8252,-119.7029 | restaurant
+Estate sale, Clovis 93611 | Clovis | 36.8252,-119.7029 | estate
+Estate sale, Clovis 93619 | Clovis | 36.8252,-119.7029 | estate
+Estate sale, Fresno 93711 | Fresno | 36.7378,-119.7871 | estate
+Estate sale, Fresno 93720 | Fresno | 36.7378,-119.7871 | estate
+Estate sale, Fresno 93727 | Fresno | 36.7378,-119.7871 | estate
+Fink White Neighborhood Center | Fresno | 36.7378,-119.7871 | community center
+Frank's Place | Fresno | 36.7378,-119.7871 | bar
+Fresno Chaffee Zoo | Fresno | 36.7378,-119.7871 | zoo
+Fresno Fairgrounds | Fresno | 36.7378,-119.7871 | fairgrounds
+Fulton 55 | Fresno | 36.7378,-119.7871 | club
+Fulton Street | Fresno | 36.7378,-119.7871 | outdoor
+Inspiration Park | Fresno | 36.7378,-119.7871 | park
+Los Arcos Night Club | Fresno | 36.7378,-119.7871 | club
+Mariposa Plaza | Fresno | 36.7378,-119.7871 | outdoor
+Mezcal Lounge | Fresno | 36.7378,-119.7871 | club
+Old Town Clovis | Clovis | 36.8252,-119.7029 | district
+Paul Shaghoian Concert Hall | Fresno | 36.7378,-119.7871 | theater
+Pine & Palm Brewing | Fresno | 36.7378,-119.7871 | brewery
+Procreations Brewing Company | Fresno | 36.7378,-119.7871 | brewery
+Rainbow Ballroom | Fresno | 36.7378,-119.7871 | ballroom
+Rawhide Stadium | Visalia | 36.3302,-119.2921 | stadium
+River Park Farmers Market | Fresno | 36.7378,-119.7871 | market
+Roger Rocka's Dinner Theater | Tower District | 36.757,-119.799 | theater
+Saroyan Theatre | Fresno | 36.7378,-119.7871 | theater
+Save Mart Center | Fresno | 36.8094,-119.7383 | arena
+Selland Arena | Fresno | 36.7378,-119.7871 | arena
+Star Palace Ballroom | Fresno | 36.7378,-119.7871 | ballroom
+Strummer's | Tower District | 36.757,-119.799 | club
+Summer Fox Brewery Tower | Tower District | 36.757,-119.799 | brewery
+Summer Fox Brewing Company Van Ness | Fresno | 36.7378,-119.7871 | brewery
+Table Mountain Casino | Clovis | 36.8252,-119.7029 | casino
+The 458 Venue | Fresno | 36.7378,-119.7871 | club
+The Archive On Kern | Fresno | 36.7378,-119.7871 | gallery
+The Grand 1401 | Fresno | 36.7378,-119.7871 | venue
+The Harmony House | Fresno | 36.7378,-119.7871 | venue
+The Lincoln Pub & Grub | Fresno | 36.7378,-119.7871 | bar
+Tioga Sequoia Brewery | Fresno | 36.7378,-119.7871 | brewery
+Tower Theatre | Tower District | 36.757,-119.799 | theater
+Valdez Hall | Fresno | 36.7378,-119.7871 | hall
+Vineyard Farmers Market | Fresno | 36.7378,-119.7871 | market
+Visalia Convention Center | Visalia | 36.3302,-119.2921 | convention center
+Visalia Fox Theatre | Visalia | 36.3302,-119.2921 | theater
+Warkentine Culture & Arts Center | Fresno | 36.7378,-119.7871 | theater
+Warnors Theatre | Fresno | 36.7378,-119.7871 | theater
+Woodward Park | Fresno | 36.7378,-119.7871 | park
+Woodward Park Regional Library | Fresno | 36.7378,-119.7871 | library
