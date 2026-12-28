@@ -1,51 +1,48 @@
-import json,datetime,re
-d=json.load(open('old.json'))
-vn={v['name']:v for v in d['venues']}
-print(vn['Town Center Park (Kingwood)'])
-today='2026-12-27'; to='2027-01-26'
-ev=[e for e in d['events'] if (e.get('end') or e['d'])>=today]
-newv=[
- ('Wall 2 Wall Liquidations (Houston 77084)','https://www.estatesales.net/TX/Houston/77084/5198319','Katy',29.7858,-95.8245),
- ('Wall 2 Wall Liquidations (Spring 77386)','https://www.estatesales.net/TX/Spring/77386/5197860','The Woodlands',30.1658,-95.4613),
- ('Ll Auctions (Bacliff 77518)','https://www.estatesales.net/TX/Bacliff/77518/5198508','Kemah',29.5427,-95.0205),
- ('Privately Listed Sale (Spring 77388)','https://www.estatesales.net/TX/Spring/77388/5198655','The Woodlands',30.1658,-95.4613),
- ('Elite Estate Sales (Kingwood 77339)','https://www.estatesales.net/TX/Kingwood/77339/5198568','The Woodlands',30.1658,-95.4613),
-]
-for n,u,t,la,ln in newv:
-  if n not in vn:
-    v={'name':n,'url':u,'kind':'estate sale company','town':t,'lat':la,'lng':ln}; d['venues'].append(v); vn[n]=v
-B='https://www.estatesales.net/TX/'
-adds=[
- ('2026-12-26','2026-12-27','10:00 AM','Giant Sale: Over 1,000 LPs, Rare Movie Posters, CDs, Jewelry and Art','Treasure Hunt Auction Co. (Houston 77043)',B+'Houston/77043/5198379','Record collectors can dig through more than a thousand LPs plus movie posters, CDs, jewelry and art.'),
- ('2026-12-26','2026-12-29','10:45 AM','The Christmas After Party Super Savings Blowout','Mike & Clark Estate Liquidators',B+'Stafford/77477/5198631','A post holiday estate liquidation in Stafford with markdowns on household goods and decor.'),
- ('2026-12-24','2026-12-29','See listing',"Well-Known Collector's Liquidation",'Wall 2 Wall Liquidations (Houston 77084)',B+'Houston/77084/5198319','An online liquidation of a longtime collector\'s holdings, closing the evening of December 29.'),
- ('2026-12-23','2026-12-29','See listing','End of Year Online Sale in Spring','Wall 2 Wall Liquidations (Spring 77386)',B+'Spring/77386/5197860','A year end online estate sale with items located in Spring, closing December 29.'),
- ('2026-12-03','2026-12-30','See listing','Caring Transitions Boutique: A Buy It Now Event','Caring Transitions (Stafford 77477)',B+'Stafford/77477/5181051','A month long buy it now online boutique of estate items, wrapping up at the end of December.'),
- ('2026-12-23','2026-12-30','See listing','Multi Consignment Auction','Ll Auctions (Bacliff 77518)',B+'Bacliff/77518/5198508','An online multi consignor auction based in Bacliff near Kemah, closing December 30.'),
- ('2026-12-25','2026-12-30','See listing','End of Year Estate Auction: Part 2','Summit Auction Galleries (Houston 77043)',B+'Houston/77043/5198643','The second installment of an online year end estate auction, closing December 30.'),
- ('2027-01-02',None,'8:00 AM','One Day Only Family Estate Sale','Privately Listed Sale (Spring 77388)',B+'Spring/77388/5198655','A single day family estate sale in Spring.'),
- ('2027-01-02','2027-01-03','10:00 AM','Kingwood Estate Sale','Elite Estate Sales (Kingwood 77339)',B+'Kingwood/77339/5198568','A two day in person estate sale in Kingwood to start the new year.'),
-]
+import json,re,datetime,collections,sys
+today='2026-12-28'; to='2027-01-27'
+now=datetime.datetime.now(datetime.timezone.utc).strftime('%Y-%m-%dT%H:%M:%SZ')
 def slug(s): return re.sub(r'-+','-',re.sub(r'[^a-z0-9]+','-',s.lower())).strip('-')
-keys={(e['v'],e['d'],e['n'].lower()) for e in ev}
-ids={e['id'] for e in ev}
-n_add=0
-for dd,end,t,n,v,u,desc in adds:
-  if (v,dd,n.lower()) in keys: continue
-  V=vn[v]; i=slug(v+'-'+dd+'-'+n)[:120]
-  if i in ids: continue
-  e={'id':i,'d':dd,'t':t,'n':n,'v':v,'c':'estate','desc':desc,'u':u,'s':'EstateSales.NET','town':V['town'],'lat':V['lat'],'lng':V['lng']}
-  if end: e['end']=end
-  assert len(desc)<=160 and '--' not in desc
-  ev.append(e); n_add+=1
-ev.sort(key=lambda e:(e['d'],e['n']))
-assert all(k in e for e in ev for k in ('town','lat','lng'))
-assert len(ev)<450
-for e in ev:
-  for k,val in e.items():
-    if isinstance(val,str) and k!='u': assert '\u2014' not in val and '--' not in val, e['id']
-d['events']=ev; d['window']={'from':today,'to':to}
-d['updatedAt']=datetime.datetime.now(datetime.timezone.utc).strftime('%Y-%m-%dT%H:%M:%SZ')
-json.dump(d,open('new.json','w'),ensure_ascii=False)
-import collections
-print(n_add,len(ev),collections.Counter(e['c'] for e in ev))
+def ev(v,d,n,**k):
+    e=dict(id=slug(f"{v}-{d}-{n}"),d=d,n=n,v=v,**k); return e
+CO_U='https://allevents.in/columbia/comedy'
+new={'co':[
+ (dict(name='Leisurehound Athletic Club',url=CO_U,kind='bar',town='Columbia',lat=34.0007,lng=-81.0348),None),
+ (dict(name='Village at Sandhill',url=CO_U,kind='shopping center',town='Columbia',lat=34.0007,lng=-81.0348),None),
+ (dict(name='Saluda Riverwalk',url='https://allevents.in/columbia/crafts',kind='park',town='West Columbia',lat=33.9935,lng=-81.0740),None),
+ (dict(name='The Babylon Kino',url='https://allevents.in/columbia/crafts',kind='cinema',town='Columbia',lat=34.0007,lng=-81.0348),None),
+ ],'gv':[]}
+co_ev=[
+ ev('Soda City Market','2027-01-30','Soda City Market',t='9:00 AM',c='markets',desc='Saturday street market on Main Street with farmers, makers and food vendors.',u='https://www.experiencecolumbiasc.com/soda-city-market/',s='Experience Columbia SC'),
+ ev('Leisurehound Athletic Club','2027-01-22','Next Stop Comedy at Leisurehound Athletic Club',t='8:00 PM',c='comedy',u=CO_U,s='AllEvents'),
+ ev('South Carolina State Fairgrounds','2027-01-21','Horror Circus',t='8:30 PM',c='family',desc='Touring horror themed circus show at the State Fairgrounds.',u=CO_U,s='AllEvents'),
+ ev('Village at Sandhill','2027-02-13','Lovers and Friends Comedy Show',t='8:00 PM',c='comedy',u=CO_U,s='AllEvents'),
+ ev('Colonial Life Arena','2027-03-26',"We Them Ones Comedy Tour: Mike Epps, Deon Cole, DC Young Fly & Kountry Wayne",t='8:00 PM',c='comedy',u=CO_U,s='AllEvents'),
+ ev('Saluda Riverwalk','2027-01-09','27th Annual Millrace Massacre and Iceman Championship',t='9:30 AM',c='sports',sp='other',desc='Annual winter whitewater paddling race on the Saluda River.',u='https://allevents.in/columbia/crafts',s='AllEvents'),
+ ev('The Babylon Kino','2027-02-21','Babylon Fest: Smartphone Film Festival',t='2:00 PM',c='film',u='https://allevents.in/columbia/crafts',s='AllEvents'),
+]
+gv_ev=[
+ ev('Estate sale, Pelzer','2027-01-02',"Betty Boop's Privately Listed Sale",t='9:00 AM',c='estate',desc='One day private estate sale in Pelzer, 9 AM to 2 PM.',u='https://www.estatesales.net/SC/Greenville',s='estatesales.net'),
+]
+def run(key,old,area,adds,cap):
+    d=json.load(open(old)); n0=len(d['events'])
+    for v,_ in new[key]:
+        if v['name'] not in {x['name'] for x in d['venues']}: d['venues'].append(v)
+    V={x['name']:x for x in d['venues']}
+    keep=[e for e in d['events'] if e['d']>=today or e.get('end','')>=today]
+    keepd=[e for e in keep if e['d']<='2027-12-28']
+    seen={(e['v'],e['d'],e['n'].lower()) for e in keepd}; ids={e['id'] for e in keepd}
+    added=[]
+    for e in adds:
+        if (e['v'],e['d'],e['n'].lower()) in seen or e['id'] in ids: continue
+        if any(x['v']==e['v'] and x['d']==e['d'] and (e['n'].split(':')[0].lower()[:12] in x['n'].lower()) for x in keepd): print('dupish',e['n']); continue
+        vv=V[e['v']]; e.update(town=vv['town'],lat=vv['lat'],lng=vv['lng']); keepd.append(e); added.append(e)
+    keepd.sort(key=lambda e:(e['d'],e['n']))
+    assert len(keepd)<cap and all('town' in e and 'lat' in e for e in keepd)
+    for e in keepd:
+        for f in ('n','desc','v'):
+            if f in e: assert '\u2014' not in e[f] and '--' not in e[f], e[f]
+    out=dict(updatedAt=now,window={'from':today,'to':to},area=area,venues=d['venues'],events=keepd)
+    json.dump(out,open(f'{key}_new.json','w'),ensure_ascii=False)
+    print(key,n0,'->',len(keepd),'added',len(added),collections.Counter(e['c'] for e in keepd))
+run('gv','gv_old.json','Greenville, SC',gv_ev,450)
+run('co','co_old.json','Columbia, SC',co_ev,400)
