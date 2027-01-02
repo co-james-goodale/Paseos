@@ -1,99 +1,61 @@
-import json,re,datetime
-now=datetime.datetime.now(datetime.timezone.utc).strftime('%Y-%m-%dT%H:%M:%SZ')
-FROM,TO='2026-12-30','2027-01-29'
-def slug(s): return re.sub(r'-+','-',re.sub(r'[^a-z0-9]+','-',s.lower())).strip('-')
+import json,re,math,sys
+from datetime import datetime,timezone
+d=json.load(open('hou_old.json'))
+T='2027-01-02'
+ev=[e for e in d['events'] if (e.get('end') or e['d'])>=T]
+venues=d['venues']; vn={v['name']:v for v in venues}
+towns={'Downtown':(29.7604,-95.3698),'Midtown':(29.7425,-95.3780),'Montrose':(29.7470,-95.3910),'Heights':(29.7980,-95.3980),'Museum District':(29.7210,-95.3900),'EaDo':(29.7520,-95.3500),'Galleria':(29.7390,-95.4630),'NRG Park':(29.6847,-95.4107),'The Woodlands':(30.1658,-95.4613),'Katy':(29.7858,-95.8245),'Sugar Land':(29.6197,-95.6349),'Pearland':(29.5636,-95.2860),'Kemah':(29.5427,-95.0205)}
+def nearest(lat,lng): return min(towns,key=lambda t:(towns[t][0]-lat)**2+((towns[t][1]-lng)*math.cos(math.radians(lat)))**2)
+def slug(s): return re.sub(r'-+','-',re.sub(r'[^a-z0-9]+','-',s.lower().replace('&','and'))).strip('-')
 def norm(s): return re.sub(r'[^a-z0-9]','',s.lower())
-AA_B='https://americanarenas.com/venue/bell-auditorium/'
-AA_I='https://americanarenas.com/venue/augusta-imperial-theatre/'
-C50='https://concerts50.com/upcoming-concerts-in-georgia/augusta'
-SYM='https://augustasymphony.com/wp-content/uploads/2026/05/fy27-calendar.pdf'
-MIL='https://millertheateraugusta.com/event-genres/symphony/'
-AA_J='https://americanarenas.com/venue/johnny-mercer-theatre/'
-TG='https://theater.guide/venue/johnny-mercer-theatre/'
-aug=[
-('2027-01-23','8:00 PM','Jo Koy','Bell Auditorium','comedy','From $62',AA_B,'American Arenas'),
-('2027-02-05','6:00 PM',"Sesame Street Live: Elmo's Got The Moves",'Bell Auditorium','family','From $63',AA_B,'American Arenas'),
-('2027-02-18','7:30 PM','Clint Black','Bell Auditorium','music','From $81',AA_B,'American Arenas'),
-('2027-02-28','2:00 PM',"Dr. Seuss's The Cat In The Hat",'Bell Auditorium','family','From $50',AA_B,'American Arenas'),
-('2027-03-06','7:00 PM','Hudson Westbrook','Bell Auditorium','music','From $85',AA_B,'American Arenas'),
-('2027-03-21','7:00 PM',"Josh Johnson's Comedy Band Camp",'Bell Auditorium','comedy','From $77',AA_B,'American Arenas'),
-('2027-04-15','7:30 PM','Gary Owen','Bell Auditorium','comedy','From $88',AA_B,'American Arenas'),
-('2027-04-24','6:00 PM',"Daniel In The Lions' Den",'Bell Auditorium','film','From $62',AA_B,'American Arenas'),
-('2027-05-20','8:00 PM','Hannah Harper','Bell Auditorium','music','From $80',AA_B,'American Arenas'),
-('2027-02-26','7:30 PM','Dear Evan Hansen','Imperial Theatre','film','From $66',AA_I,'American Arenas'),
-('2027-02-27','7:30 PM','Dear Evan Hansen','Imperial Theatre','film','From $166',AA_I,'American Arenas'),
-('2027-02-28','3:00 PM','Dear Evan Hansen','Imperial Theatre','film',None,AA_I,'American Arenas'),
-('2027-01-08','7:00 PM','Arnez J','Miller Theater','comedy',None,C50,'Concerts50'),
-('2027-01-09','4:00 PM','Cinderella (Ballet)','Miller Theater','family',None,C50,'Concerts50'),
-('2027-01-14','7:30 PM','Augusta Symphony: Nat King Cole Songbook with Denzal Sinclaire','Miller Theater','music',None,C50,'Concerts50'),
-('2027-01-23','7:30 PM','Tell Me Lies: Tribute To Fleetwood Mac','Miller Theater','music',None,C50,'Concerts50'),
-('2027-01-28','6:30 PM','Candlelight: Tribute to Fleetwood Mac','Sacred Heart Cultural Center','music','$24',C50,'Concerts50'),
-('2027-01-28','8:45 PM','Candlelight: Tribute to Dolly Parton','Sacred Heart Cultural Center','music','$22',C50,'Concerts50'),
-('2027-01-30','7:30 PM','Augusta Symphony Gala: An Evening with Megan Hilty','Miller Theater','music',None,MIL,'Miller Theater'),
-('2027-02-06','7:30 PM','The Carole King and James Taylor Story','Miller Theater','music',None,C50,'Concerts50'),
-('2027-02-12','6:30 PM','Candlelight: The Lord of the Rings','Sacred Heart Cultural Center','music','$24',C50,'Concerts50'),
-('2027-02-12','7:00 PM','The Liverpool Legends: Beatles Tribute','Miller Theater','music',None,C50,'Concerts50'),
-('2027-02-12','8:45 PM','Candlelight: Tribute to Michael Jackson','Sacred Heart Cultural Center','music','$32',C50,'Concerts50'),
-('2027-02-13','6:30 PM','Candlelight: The Best of Hans Zimmer','Sacred Heart Cultural Center','music','$32',C50,'Concerts50'),
-('2027-02-13','8:45 PM',"Candlelight: Valentine's Day Special",'Sacred Heart Cultural Center','music','$22',C50,'Concerts50'),
-('2027-02-25','6:30 PM','Candlelight: Disney Love Songs','Sacred Heart Cultural Center','music','$23',C50,'Concerts50'),
-('2027-02-27','7:30 PM','Augusta Symphony: Classical Crossroads','Miller Theater','music',None,C50,'Concerts50'),
-('2027-03-04','7:30 PM','Jennifer Holliday with the Augusta Symphony','Miller Theater','music',None,C50,'Concerts50'),
-('2027-03-05','7:00 PM','Hairball','Miller Theater','music',None,C50,'Concerts50'),
-('2027-03-11','7:00 PM','Marcus D. Wiley','Miller Theater','comedy',None,C50,'Concerts50'),
-('2027-03-12','7:30 PM','Killer King Cash','Miller Theater','music',None,C50,'Concerts50'),
-('2027-03-20','7:30 PM','Augusta Symphony: New Voices','Miller Theater','music',None,C50,'Concerts50'),
-('2027-04-24','7:30 PM','Augusta Symphony: Symphonic Heroines','Miller Theater','music',None,C50,'Concerts50'),
-('2027-05-08','7:30 PM',"Augusta Symphony: Mahler's Resurrection",'Miller Theater','music',None,C50,'Concerts50'),
+ES='https://www.estatesales.net/TX/'
+SK='https://www.songkick.com/venues/492-cynthia-woods-mitchell-pavilion'
+TG='https://theater.guide/venue/the-riot-comedy-club-at-rudyards-pub/'
+new=[
+ dict(d='2027-01-02',t='10:00 AM',n='Cypress Estate Sale: Thomasville, Silver and Collectibles',v='Privately Listed Sale (Cypress 77429)',c='estate',u=ES+'Cypress/77429/5201571',s='EstateSales.NET',town='Katy',nv=('estate',None)),
+ dict(d='2026-12-31',end='2027-01-04',t='See listing',n='Vintage Decor and More in Kingwood',v='Wall 2 Wall Liquidations (Kingwood 77345)',c='estate',u=ES+'Kingwood/77345/5202003',s='EstateSales.NET',town='The Woodlands',desc='Online estate auction of vintage decor from a Kingwood home, closing the evening of Jan. 4.',nv=('estate',None)),
+ dict(d='2026-12-18',end='2027-01-06',t='See listing',n='Magnolia Gun Collector and Enthusiast Online Auction',v='Caring Transitions (Magnolia 77354)',c='estate',u=ES+'Magnolia/77354/5196606',s='EstateSales.NET',town='The Woodlands'),
+ dict(d='2027-01-08',end='2027-01-10',t='7:00 AM',n='Huge Shop Clean Out and Semi-Retirement Sale',v='Dc Collectibles (Dayton 77535)',c='estate',u=ES+'Dayton/77535/5201883',s='EstateSales.NET',town=nearest(30.0466,-94.8852),nv=('estate',None)),
+ dict(d='2027-01-08',end='2027-01-09',t='8:00 AM',n='New Year Timeless Treasures and Woodworking Tools',v='Tender Transitions (Katy 77450)',c='estate',u=ES+'Katy/77450/5201229',s='EstateSales.NET',town='Katy',nv=('estate',None)),
+ dict(d='2027-01-18',t='See listing',n='MLK Unity Parade',v='Downtown Houston',c='family',u='https://www.visithoustontexas.com/blog/post/your-guide-to-january/',s='Visit Houston',town='Downtown',desc='Annual Martin Luther King Jr. Day parade through downtown Houston.'),
+ dict(d='2027-01-16',t='See listing',n='4th Annual Mix-MATCH: A Mixed Arts Festival',v='MATCH',c='crafts',u='https://www.visithoustontexas.com/blog/post/your-guide-to-january/',s='Visit Houston',town='Midtown'),
 ]
-sav=[
-('2027-01-08','7:00 PM','United European Ballet: Snow White and the Seven Dwarfs','Johnny Mercer Theatre','family','From $71',AA_J,'American Arenas'),
-('2027-01-22','7:00 PM','Killers of Kill Tony','Johnny Mercer Theatre','comedy','From $29',AA_J,'American Arenas'),
-('2027-02-25','8:00 PM','Jason Isbell and the 400 Unit','Johnny Mercer Theatre','music','From $93',AA_J,'American Arenas'),
-('2027-02-28','6:30 PM','Waitress','Johnny Mercer Theatre','film','From $71',AA_J,'American Arenas'),
-('2027-03-04','7:00 PM','Jeff Dunham','Johnny Mercer Theatre','comedy','From $29',AA_J,'American Arenas'),
-('2027-03-06','7:30 PM','The Rock Orchestra By Candlelight','Johnny Mercer Theatre','music','From $29',AA_J,'American Arenas'),
-('2027-03-12','7:00 PM','Michael Blaustein','Johnny Mercer Theatre','comedy','From $61',AA_J,'American Arenas'),
-('2027-03-18','7:30 PM','Neil deGrasse Tyson','Johnny Mercer Theatre','family','From $29',AA_J,'American Arenas'),
-('2027-03-20','7:00 PM','Arnez J','Johnny Mercer Theatre','comedy','From $57',AA_J,'American Arenas'),
-('2027-03-31','7:00 PM','World Ballet Company: The Sleeping Beauty','Johnny Mercer Theatre','family','From $105',AA_J,'American Arenas'),
-('2027-04-01','7:30 PM','Tom Segura','Johnny Mercer Theatre','comedy','From $29',AA_J,'American Arenas'),
-('2027-04-11','7:00 PM','John Crist','Johnny Mercer Theatre','comedy','From $29',AA_J,'American Arenas'),
-('2027-04-23','8:00 PM','Legends of Laughter','Johnny Mercer Theatre','comedy','From $112',AA_J,'American Arenas'),
-('2027-04-25','7:30 PM','Toy Factory Project','Johnny Mercer Theatre','music','From $93',AA_J,'American Arenas'),
-('2027-05-01','7:00 PM','Jerry Seinfeld','Johnny Mercer Theatre','comedy','From $146',AA_J,'American Arenas'),
-('2027-05-16','7:00 PM','Brad Williams','Johnny Mercer Theatre','comedy','From $56',AA_J,'American Arenas'),
-('2027-05-21','7:00 PM','Mojo Brookzz','Johnny Mercer Theatre','comedy','From $29',AA_J,'American Arenas'),
-('2027-05-22','8:00 PM','8Ball & MJG','Johnny Mercer Theatre','music','From $146',AA_J,'American Arenas'),
-('2027-01-16','6:00 PM','Bingo Loco','Victory North','family',None,TG,'Theater Guide'),
-('2027-03-06','6:00 PM','Shuler King','Victory North','comedy',None,TG,'Theater Guide'),
-('2027-03-10','8:00 PM','Steve Hofstetter','Victory North','comedy',None,TG,'Theater Guide'),
-('2027-04-01','6:00 PM','Disney On Ice: Magic In The Stars','Enmarket Arena','family',None,TG,'Theater Guide'),
-]
-for fn,new in [('sav.json',sav),('aug.json',aug)]:
-    d=json.load(open(fn)); ev=d['events']; n0=len(ev)
-    V={v['name']:v for v in d['venues']}
-    ev=[e for e in ev if (e.get('end') or e['d'])>=FROM]
-    added=0
-    for (dt,t,n,v,c,p,u,s) in new:
-        dup=False
-        for e in ev:
-            if e['v']==v and e['d']==dt:
-                a,b=norm(e['n']),norm(n)
-                if a==b or a in b or b in a or a[:10]==b[:10]: dup=True;break
-        if dup: continue
-        vv=V[v]
-        e={'id':slug(f'{v} {dt} {n}'),'d':dt,'t':t,'n':n,'v':v,'c':c,'u':u,'s':s,'town':vv['town'],'lat':vv['lat'],'lng':vv['lng']}
-        if p: e['p']=p
-        ev.append(e); added+=1
-    # dedupe ids
-    seen=set(); out=[]
-    for e in sorted(ev,key=lambda e:(e['d'],e['t'],e['n'])):
-        if e['id'] in seen: continue
-        seen.add(e['id']); out.append(e)
-    assert all('town' in e and 'lat' in e and 'lng' in e for e in out)
-    assert len(out)<450 and len(out)>=n0/2
-    assert not any('\u2014' in json.dumps(e,ensure_ascii=False) or '--' in e['n'] for e in out)
-    d['events']=out; d['updatedAt']=now; d['window']={'from':FROM,'to':TO}
-    json.dump(d,open(fn.replace('.json','_out.json'),'w'),ensure_ascii=False)
-    print(fn,n0,'->',len(out),'added',added)
+for dt,n in [('2027-04-03','Turnpike Troubadours with Ryan Bingham'),('2027-05-07','A Perfect Circle and The Cult'),('2027-05-08','Deftones with Knocked Loose'),('2027-06-13','Papa Roach with Ice Nine Kills and Ninth Key'),('2027-06-18','Matchbox Twenty and The Wallflowers')]:
+  new.append(dict(d=dt,t='See listing',n=n,v='Cynthia Woods Mitchell Pavilion',c='music',u=SK,s='Songkick'))
+for dt,t,n,v,c in [('2027-01-06','7:30 PM','Joselito DaPuppet','Punch Line Houston','comedy'),('2027-01-07','7:30 PM','Matt Bergman','Punch Line Houston','comedy'),('2027-01-08','7:00 PM','Luke Severeid','Punch Line Houston','comedy'),('2027-01-08','7:30 PM',"Chris D'Elia",'Houston Improv','comedy'),('2027-01-10','7:00 PM','Funky Dineva','Punch Line Houston','comedy'),('2027-01-12','7:30 PM','Don McMillan','Houston Improv','comedy'),('2027-01-13','7:30 PM','Will Loden','Punch Line Houston','comedy'),('2027-01-14','7:30 PM','Brian Bates','Houston Improv','comedy'),('2027-01-14','7:30 PM','Erin Cholakian','Punch Line Houston','comedy'),('2027-01-15','7:00 PM','Janeane Garofalo','Punch Line Houston','comedy'),('2027-01-15','7:30 PM','Godfrey','Houston Improv','comedy'),('2027-01-15','9:30 PM','Female Dads Tour','Punch Line Houston','comedy'),('2027-01-16','7:00 PM','Aaron Chen','House of Blues Houston','comedy'),('2027-01-16','9:30 PM','Comedy Allstars','Punch Line Houston','comedy')]:
+  new.append(dict(d=dt,t=t,n=n,v=v,c=c,u=TG,s='Theater Guide'))
+def dup(e):
+  for x in ev:
+    if x['d']==e['d'] and (x['v']==e['v'] or norm(x['v'])[:8]==norm(e['v'])[:8]):
+      a,b=norm(x['n']),norm(e['n'])
+      if a[:10] in b or b[:10] in a or a[:12]==b[:12]: return x
+  return None
+added=[];newv=[]
+for e in new:
+  nv=e.pop('nv',None)
+  x=dup(e)
+  if x: print('DUP',e['d'],e['n'],'~',x['n']); continue
+  if e['v'] in vn:
+    V=vn[e['v']]; e['town'],e['lat'],e['lng']=V['town'],V['lat'],V['lng']
+  else:
+    tw=e.get('town')
+    if not tw: print('NOVENUE',e['v']); continue
+    e['lat'],e['lng']=towns[tw]
+    V=dict(name=e['v'],url=e['u'],kind=nv[0] if nv else 'venue',town=tw,lat=e['lat'],lng=e['lng'])
+    venues.append(V); vn[e['v']]=V; newv.append(e['v'])
+  e['id']=slug(e['v']+'-'+e['d']+'-'+e['n'])
+  ev.append(e); added.append(e)
+  print('ADD',e['d'],e['n'],e['town'])
+ids=set()
+for e in ev: assert e['id'] not in ids; ids.add(e['id']); assert 'lat' in e and 'town' in e
+ev.sort(key=lambda e:(e['d'],e['t'],e['n']))
+print('total',len(ev),'added',len(added),'newvenues',newv)
+import copy
+chk=[{k:v for k,v in e.items() if k!='u'} for e in ev]
+txt=json.dumps(chk,ensure_ascii=False)
+assert '\u2014' not in txt and '--' not in txt and '\u2013' not in txt
+d['events']=ev; d['venues']=venues
+d['updatedAt']=datetime.now(timezone.utc).strftime('%Y-%m-%dT%H:%M:%SZ')
+d['window']={'from':T,'to':'2027-02-01'}; d['area']='Houston, TX'
+json.dump(d,open('hou_new.json','w'))
+from collections import Counter; print(Counter(e['c'] for e in ev))
